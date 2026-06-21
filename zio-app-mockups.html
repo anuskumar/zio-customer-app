@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zio — App Page Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg-top:#FFE3CC; --bg-bottom:#FFF8F2;
+  --orange:#E8824A; --orange-dark:#C2632E; --orange-light:#FDEEDB;
+  --coral:#F0775A; --coral-light:#FCE9E4;
+  --teal:#2FB6A0; --teal-light:#DFF4EF;
+  --purple:#9B7FE0; --purple-light:#EEE8FB;
+  --green:#4CAF7D; --green-light:#E4F5EC;
+  --amber:#DD9F35; --amber-light:#FAF0DC;
+  --blue:#4C8DDE; --blue-light:#E7F1FC;
+  --ink:#2C2A26; --ink-soft:#6E6962; --gray:#9A958D; --line:#F1E6DA;
+  --shadow-sm:0 4px 14px rgba(44,42,38,.06);
+  --shadow-md:0 10px 28px rgba(44,42,38,.10);
+  --shadow-lg:0 18px 40px rgba(44,42,38,.14);
+  --shadow-glow:0 12px 32px rgba(232,130,74,.28);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+body{
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(232,130,74,.12) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(47,182,160,.10) 0%, transparent 50%),
+    #F4F0EA;
+  padding:32px 16px 60px;
+  min-height:100vh;
+}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.brand i{color:var(--orange);font-size:18px;}
+.brand span{font-weight:700;font-size:18px;color:var(--ink);}
+.brand-sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:24px;}
+.mockup-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;max-width:600px;}
+.mockup-tab{display:flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:all .25s var(--ease-out);}
+.mockup-tab:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.mockup-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow-md);}
+
+.mockup-tab i{font-size:13px;}
+
+.phone-shell{
+  width:375px;max-width:92vw;background:linear-gradient(145deg,#2a2a2e,#121214);
+  border-radius:52px;padding:14px;
+  box-shadow:0 24px 50px rgba(20,16,12,0.28), 0 0 0 1px rgba(255,255,255,.06), 0 40px 80px rgba(232,130,74,.08);
+  position:relative;
+}
+.phone-island{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#18181a;border-radius:20px;z-index:5;}
+.phone-screen{
+  width:100%;height:740px;max-height:80vh;border-radius:40px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,var(--bg-top) 0,var(--bg-bottom) 260px,#fff 260px);
+}
+.phone-screen::before,.phone-screen::after{
+  content:'';position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(40px);opacity:.55;
+}
+.phone-screen::before{width:180px;height:180px;background:rgba(232,130,74,.35);top:-40px;right:-30px;animation:ambientDrift 8s ease-in-out infinite alternate;}
+.phone-screen::after{width:140px;height:140px;background:rgba(47,182,160,.25);bottom:120px;left:-40px;animation:ambientDrift 10s ease-in-out infinite alternate-reverse;}
+@keyframes ambientDrift{from{transform:translate(0,0) scale(1);}to{transform:translate(12px,18px) scale(1.08);}}
+
+.screen{display:none;height:100%;opacity:0;transform:translateX(24px) scale(.98);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);position:relative;z-index:1;}
+.screen.active{display:block;opacity:1;transform:translateX(0) scale(1);}
+.screen.slide-out{opacity:0;transform:translateX(-24px) scale(.98);}
+.screen-scroll{height:100%;overflow-y:auto;padding-bottom:104px;}
+.screen-scroll::-webkit-scrollbar{display:none;}
+
+.status-bar{display:flex;justify-content:space-between;align-items:center;padding:20px 26px 4px;font-weight:600;font-size:14px;color:var(--ink);}
+.status-icons{display:flex;align-items:center;gap:6px;}
+.signal-bars{display:flex;align-items:flex-end;gap:2px;height:10px;}
+.signal-bars span{width:3px;background:var(--ink);border-radius:1px;display:block;}
+.battery{width:22px;height:11px;border:1.3px solid var(--ink);border-radius:3px;position:relative;padding:1.5px;}
+.battery::after{content:'';position:absolute;right:-4px;top:3px;width:2px;height:5px;background:var(--ink);border-radius:0 2px 2px 0;}
+.battery i{display:block;width:80%;height:100%;background:var(--ink);border-radius:1px;}
+
+.page-header{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 8px;}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:#fff;border:none;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:14px;box-shadow:0 4px 10px rgba(44,42,38,0.08);cursor:pointer;position:relative;transition:transform .15s ease;}
+.icon-btn:active{transform:scale(.92);}
+.page-title{font-size:17px;font-weight:600;color:var(--ink);}
+.page-title-sub{font-size:11px;color:var(--ink-soft);font-weight:500;}
+.header-actions{display:flex;gap:8px;}
+
+.section-label{font-size:14px;font-weight:600;color:var(--ink);margin:18px 20px 10px;display:flex;justify-content:space-between;align-items:center;}
+.section-label .link{font-size:11.5px;font-weight:500;color:var(--orange);}
+
+.h-pad{padding-left:20px;padding-right:20px;}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out);}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange) 0%,var(--coral) 100%);
+  color:#fff;border:none;border-radius:999px;padding:14px;font-weight:600;font-size:14px;width:100%;cursor:pointer;
+  box-shadow:var(--shadow-glow);transition:transform .2s var(--ease-spring),box-shadow .2s ease;position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);
+  transform:translateX(-120%);animation:btnShimmer 3s ease-in-out infinite;
+}
+.btn-primary:active{transform:scale(.97);}
+@keyframes btnShimmer{0%,70%,100%{transform:translateX(-120%);}85%{transform:translateX(120%);}}
+
+.icon-btn{transition:transform .2s var(--ease-spring),box-shadow .2s ease;}
+.icon-btn:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+
+.chip{transition:all .25s var(--ease-out);}
+.chip:active{transform:scale(.95);}
+.chip.active{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(232,130,74,.35);transform:scale(1.02);}
+
+.bottom-nav{
+  position:absolute;bottom:14px;left:14px;right:14px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:999px;padding:8px;display:flex;justify-content:space-around;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.6);
+}
+.nav-item{display:flex;align-items:center;gap:6px;color:var(--gray);font-size:12.5px;font-weight:500;padding:10px 14px;border-radius:999px;cursor:pointer;transition:all .3s var(--ease-spring);}
+.nav-item.active{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;box-shadow:0 6px 18px rgba(232,130,74,.35);transform:scale(1.02);}
+.nav-item i{font-size:15px;}
+
+.btn-pill-sm{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;border:none;border-radius:999px;padding:8px 16px;font-weight:600;font-size:11.5px;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease-spring);box-shadow:0 4px 12px rgba(232,130,74,.25);}
+.btn-pill-sm:active{transform:scale(.94);}
+.btn-pill-sm.going{background:linear-gradient(135deg,var(--green),#3d9a6a);}
+
+.search-bar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);color:var(--gray);font-size:12.5px;transition:box-shadow .25s ease;}
+.search-bar input{border:none;outline:none;flex:1;font:inherit;font-size:12.5px;color:var(--ink);background:transparent;}
+.search-bar input::placeholder{color:var(--gray);}
+.search-bar.focused{box-shadow:0 0 0 2px rgba(232,130,74,.35),var(--shadow-md);}
+
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 4px;}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--ink-soft);font-weight:500;white-space:nowrap;cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:6px;}
+
+.icon-tile{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),var(--shadow-sm);transition:transform .2s var(--ease-spring);}
+.icon-tile:active{transform:scale(.93);}
+
+.stat-row{display:flex;gap:10px;padding:14px 20px 4px;}
+.stat-pill{flex:1;background:#fff;border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 6px 14px rgba(44,42,38,0.06);}
+.stat-pill .v{font-size:13.5px;font-weight:600;color:var(--ink);}
+.stat-pill .l{font-size:10px;color:var(--gray);margin-top:2px;}
+
+.segmented{display:flex;background:#fff;border-radius:999px;margin:16px 20px;padding:4px;box-shadow:0 6px 14px rgba(44,42,38,0.06);}
+.segmented button{flex:1;border:none;background:transparent;padding:9px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:inherit;}
+.segmented button.active{background:var(--orange);color:#fff;}
+
+.trait-chip{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--orange-light);color:var(--orange-dark);font-size:11px;font-weight:600;margin:3px 4px 3px 0;}
+
+.ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--green) 0 98%, var(--green-light) 98% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:ringGlow 2.5s ease-in-out infinite;}
+.ring-inner{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--green);}
+@keyframes ringGlow{0%,100%{box-shadow:0 0 0 0 rgba(76,175,125,.25);}50%{box-shadow:0 0 0 8px rgba(76,175,125,0);}}
+@keyframes ringPop{0%{transform:scale(.85);}60%{transform:scale(1.06);}100%{transform:scale(1);}}
+
+.vax-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);}
+.vax-row:last-child{border-bottom:none;}
+.status-badge{font-size:10px;font-weight:600;padding:4px 10px;border-radius:999px;margin-left:auto;white-space:nowrap;}
+
+.weight-chart{display:flex;align-items:flex-end;gap:7px;height:54px;margin-top:12px;}
+.weight-chart .bar{flex:1;background:var(--orange-light);border-radius:6px 6px 0 0;}
+.weight-chart .bar.current{background:var(--orange);}
+
+.doctor-card{display:flex;gap:12px;position:relative;}
+.doctor-avatar{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), 0 4px 10px rgba(44,42,38,0.07);}
+
+.fav-btn{position:absolute;top:0;right:0;width:30px;height:30px;border-radius:50%;background:#faf8f5;border:none;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:13px;cursor:pointer;}
+.fav-btn.active{color:var(--coral);}
+@keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.35);}100%{transform:scale(1);}}
+
+.service-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.service-row:last-child{border-bottom:none;}
+.checkbox{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;margin-left:auto;cursor:pointer;flex-shrink:0;color:#fff;font-size:11px;transition:transform .15s ease;}
+.checkbox:active{transform:scale(.9);}
+.checkbox.checked{background:var(--orange);border-color:var(--orange);}
+
+.date-chip{min-width:50px;text-align:center;padding:10px 4px;border-radius:14px;background:#fff;box-shadow:0 4px 10px rgba(44,42,38,0.06);cursor:pointer;flex-shrink:0;color:var(--ink);}
+.date-chip.active{background:var(--orange);color:#fff;}
+.date-chip .d{font-size:10px;opacity:.75;}
+.date-chip .n{font-size:15px;font-weight:600;margin-top:2px;}
+
+.time-chip{padding:9px 4px;border-radius:12px;background:#fff;box-shadow:0 4px 10px rgba(44,42,38,0.06);text-align:center;font-size:11.5px;font-weight:500;cursor:pointer;color:var(--ink);}
+.time-chip.active{background:var(--orange);color:#fff;}
+
+.footer-bar{position:absolute;bottom:14px;left:14px;right:14px;background:#fff;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 26px rgba(44,42,38,0.14);}
+
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 20px 16px;}
+.product-card{background:#fff;border-radius:18px;padding:10px;box-shadow:0 6px 14px rgba(44,42,38,0.06);position:relative;}
+.product-thumb{height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);}
+.add-btn{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;position:relative;transition:transform .15s ease;}
+.add-btn:active{transform:scale(.88);}
+
+.cart-badge{position:absolute;top:-3px;right:-3px;background:var(--coral);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+
+.swipe-card{margin:6px 20px 0;border-radius:24px;overflow:hidden;box-shadow:0 14px 30px rgba(44,42,38,0.14);background:#fff;transition:transform .35s ease, opacity .35s ease;cursor:grab;touch-action:none;user-select:none;}
+.swipe-card.dragging{cursor:grabbing;transition:none;}
+.swipe-hint{text-align:center;font-size:10.5px;color:var(--gray);margin-top:8px;opacity:.85;}
+.swipe-photo{height:240px;display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden;}
+.swipe-photo .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%);}
+.swipe-portrait{position:absolute;width:170px;height:170px;right:-10px;bottom:-10px;opacity:.95;}
+.swipe-actions{display:flex;justify-content:center;gap:18px;margin-top:18px;}
+.action-circle{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(44,42,38,0.14);cursor:pointer;font-size:18px;border:none;transition:transform .15s ease;}
+.action-circle:active{transform:scale(.88);}
+
+.event-card{display:flex;gap:12px;}
+.date-badge{width:50px;height:54px;border-radius:14px;background:var(--purple-light);color:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+
+.avatar-slot{border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 4px 10px rgba(44,42,38,0.1);}
+.bubble{border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(143,216,204,.55));box-shadow:0 2px 6px rgba(47,182,160,.3);display:inline-block;animation:floaty 3s ease-in-out infinite alternate;}
+@keyframes floaty{from{transform:translateY(0);}to{transform:translateY(-6px);}}
+.sparkle{position:absolute;color:#fff;opacity:.85;}
+.burst-particle{position:fixed;pointer-events:none;font-size:13px;z-index:80;animation:burstAnim .7s ease-out forwards;}
+@keyframes burstAnim{to{transform:translate(var(--tx),var(--ty)) scale(.3);opacity:0;}}
+.float-plus{position:fixed;pointer-events:none;font-size:12px;font-weight:700;color:var(--orange);z-index:80;animation:floatUp .7s ease-out forwards;}
+@keyframes floatUp{from{transform:translateY(0);opacity:1;}to{transform:translateY(-34px);opacity:0;}}
+
+.toast-stack{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(340px,90vw);}
+.toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:16px;font-size:12px;font-weight:500;box-shadow:0 12px 28px rgba(20,16,12,.22);animation:toastIn .35s ease forwards;}
+.toast i{font-size:14px;color:var(--orange);}
+.toast.success i{color:var(--green);}
+.toast.info i{color:var(--blue);}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px);}}
+
+.lightbox{position:fixed;inset:0;background:rgba(20,16,12,.72);z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.lightbox.open{opacity:1;pointer-events:auto;}
+.lightbox-card{background:#fff;border-radius:24px;padding:16px;max-width:280px;width:100%;transform:scale(.92);transition:transform .25s ease;}
+.lightbox.open .lightbox-card{transform:scale(1);}
+.lightbox-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:16px;cursor:pointer;}
+
+.product-card.hidden{display:none;}
+.doctor-card.hidden{display:none;}
+.event-card-wrap.hidden{display:none;}
+.empty-state{text-align:center;padding:28px 20px;color:var(--gray);font-size:12px;}
+.empty-state i{font-size:28px;margin-bottom:8px;color:var(--line);}
+
+.weight-chart .bar{transform-origin:bottom;animation:barGrow .6s ease forwards;}
+@keyframes barGrow{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+
+.quick-action{cursor:pointer;transition:transform .15s ease;}
+.quick-action:active{transform:scale(.94);}
+.quick-action:hover .icon-tile{box-shadow:0 6px 16px rgba(232,130,74,.18);}
+
+.booking-sheet{position:absolute;bottom:14px;left:14px;right:14px;background:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 12px 26px rgba(44,42,38,0.14);transform:translateY(120%);transition:transform .35s cubic-bezier(.34,1.2,.64,1);z-index:6;}
+.booking-sheet.open{transform:translateY(0);}
+.booking-sheet .check-icon{width:48px;height:48px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;}
+
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulseDot 1.6s ease infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.85);}}
+
+/* ── Login / Signup ── */
+.screen-auth .screen-scroll{padding-bottom:0;background:var(--bg-top);}
+.screen-auth#screen-login .screen-scroll{
+  background:linear-gradient(165deg,#FFE3CC 0%,#FFD4B8 35%,#FFF0E4 100%);
+}
+
+.login-top{
+  padding:4px 24px 0;position:relative;min-height:240px;overflow:hidden;
+}
+.login-top-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+}
+.login-top-bg img{
+  position:absolute;right:-20px;bottom:-30px;width:220px;height:220px;
+  object-fit:cover;border-radius:50%;opacity:.18;filter:blur(1px);
+  animation:loginPhotoFloat 5s ease-in-out infinite;
+}
+.login-top-bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 15% 30%,rgba(232,130,74,.25),transparent 45%),
+    radial-gradient(circle at 85% 70%,rgba(240,119,90,.2),transparent 40%);
+}
+.login-blob{position:absolute;border-radius:50%;filter:blur(28px);opacity:.5;animation:blobFloat 7s ease-in-out infinite;}
+.login-blob.b1{width:90px;height:90px;background:rgba(232,130,74,.35);top:20px;right:30px;animation-delay:0s;}
+.login-blob.b2{width:60px;height:60px;background:rgba(47,182,160,.25);bottom:40px;left:10px;animation-delay:-2s;}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(8px,-12px) scale(1.08);}}
+@keyframes loginPhotoFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.03);}}
+
+.login-brand-row{display:flex;align-items:center;gap:10px;position:relative;z-index:2;}
+.login-brand-icon{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--orange),var(--coral));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;
+  box-shadow:0 6px 16px rgba(232,130,74,.4);
+  animation:iconPop .6s var(--ease-spring) .05s both;
+}
+@keyframes iconPop{from{opacity:0;transform:scale(.5) rotate(-20deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+
+.login-welcome{font-size:15px;color:var(--ink-soft);font-weight:500;animation:fadeUp .6s var(--ease-out) both;position:relative;z-index:2;}
+.login-brand{
+  font-size:44px;font-weight:800;color:var(--ink);line-height:1;
+  letter-spacing:-.03em;animation:fadeUp .6s var(--ease-out) .1s both;
+  position:relative;z-index:2;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--orange-dark) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.login-tagline{
+  font-size:11px;color:var(--gray);margin-top:6px;position:relative;z-index:2;
+  animation:fadeUp .6s var(--ease-out) .16s both;
+}
+
+.login-scene{
+  position:absolute;right:-4px;bottom:-16px;width:200px;height:175px;
+  pointer-events:none;z-index:3;
+  animation:sceneEnter .8s var(--ease-spring) .2s both, floatWalk 4.5s ease-in-out 1s infinite;
+}
+@keyframes sceneEnter{from{opacity:0;transform:translateX(30px) translateY(20px);}to{opacity:1;transform:translate(0,0);}}
+
+.login-paws{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.login-paw{
+  position:absolute;color:rgba(232,130,74,.15);font-size:14px;
+  animation:pawDrift 8s linear infinite;
+}
+.login-paw:nth-child(1){top:30%;left:8%;font-size:11px;animation-delay:0s;}
+.login-paw:nth-child(2){top:55%;left:25%;font-size:9px;animation-delay:-2s;opacity:.6;}
+.login-paw:nth-child(3){top:20%;right:35%;font-size:10px;animation-delay:-4s;}
+.login-paw:nth-child(4){bottom:30%;left:15%;font-size:12px;animation-delay:-6s;}
+@keyframes pawDrift{
+  0%{transform:translateY(0) rotate(-15deg);opacity:0;}
+  10%{opacity:.8;}90%{opacity:.8;}
+  100%{transform:translateY(-80px) rotate(15deg);opacity:0;}
+}
+@keyframes floatWalk{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+.login-sheet{
+  background:#fff;border-radius:28px 28px 0 0;margin-top:4px;padding:26px 24px 32px;
+  min-height:calc(100% - 220px);box-shadow:0 -16px 48px rgba(44,42,38,.10);
+  animation:sheetSlideUp .75s var(--ease-spring) .25s both;
+  position:relative;z-index:4;
+}
+.login-sheet-handle{
+  width:36px;height:4px;background:var(--line);border-radius:999px;
+  margin:0 auto 20px;animation:fadeUp .4s var(--ease-out) .3s both;
+}
+
+.login-field{margin-bottom:20px;animation:fadeUp .5s var(--ease-out) both;position:relative;}
+.login-field:nth-of-type(1){animation-delay:.35s;}
+.login-field:nth-of-type(2){animation-delay:.42s;}
+.login-field label{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray);
+  margin-bottom:8px;transition:color .25s;
+}
+.login-field label i{font-size:11px;width:16px;text-align:center;transition:color .25s,transform .25s;}
+.login-field:focus-within label{color:var(--orange);}
+.login-field:focus-within label i{color:var(--orange);transform:scale(1.15);}
+
+.login-input-wrap{
+  position:relative;display:flex;align-items:center;
+  border-bottom:1.5px solid var(--line);transition:border-color .3s,box-shadow .3s;
+  padding-bottom:2px;
+}
+.login-input-wrap::after{
+  content:'';position:absolute;bottom:-1.5px;left:50%;width:0;height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--coral));
+  transition:width .35s var(--ease-out),left .35s var(--ease-out);border-radius:2px;
+}
+.login-field:focus-within .login-input-wrap{border-color:transparent;}
+.login-field:focus-within .login-input-wrap::after{width:100%;left:0;}
+
+.login-field input{
+  width:100%;border:none;padding:10px 36px 10px 4px;
+  font:inherit;font-size:13.5px;color:var(--ink);outline:none;background:transparent;
+}
+.login-field .field-icon{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:8px;background:var(--orange-light);
+  display:flex;align-items:center;justify-content:center;color:var(--orange);
+  font-size:11px;opacity:0;transform:translateY(-50%) scale(.8);
+  transition:opacity .25s,transform .25s var(--ease-spring);
+}
+.login-field:focus-within .field-icon{opacity:1;transform:translateY(-50%) scale(1);}
+.login-field .pw-wrap{position:relative;width:100%;}
+.login-field .pw-wrap input{padding-right:40px;}
+.pw-toggle{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--gray);cursor:pointer;font-size:14px;
+  width:32px;height:32px;border-radius:8px;transition:color .2s,background .2s;
+}
+.pw-toggle:hover{color:var(--orange);background:var(--orange-light);}
+
+.forgot-link{
+  display:flex;align-items:center;justify-content:flex-end;gap:4px;
+  font-size:11.5px;color:var(--gray);margin:-8px 0 20px;cursor:pointer;
+  animation:fadeUp .5s var(--ease-out) .48s both;transition:color .2s;
+}
+.forgot-link:hover{color:var(--orange);}
+.forgot-link i{font-size:10px;}
+
+.signin-btn{margin-top:2px;border-radius:14px;padding:16px;animation:fadeUp .5s var(--ease-out) .52s both;}
+.signin-btn .btn-arrow{margin-left:6px;transition:transform .25s var(--ease-spring);}
+.signin-btn:hover .btn-arrow{transform:translateX(4px);}
+
+.divider-or{display:flex;align-items:center;gap:12px;margin:22px 0 18px;color:var(--gray);font-size:11px;animation:fadeUp .5s var(--ease-out) .58s both;}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);}
+
+.social-row{display:flex;justify-content:center;gap:16px;animation:fadeUp .5s var(--ease-out) .64s both;}
+.social-btn{
+  width:54px;height:54px;border-radius:16px;border:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;
+  transition:transform .3s var(--ease-spring),box-shadow .3s,border-color .2s;
+  position:relative;overflow:hidden;
+}
+.social-btn::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;
+}
+.social-btn.apple::before{background:linear-gradient(135deg,#333,#111);}
+.social-btn.google::before{background:linear-gradient(135deg,#fff,#f8f8f8);}
+.social-btn.phone::before{background:linear-gradient(135deg,var(--orange-light),#fff);}
+.social-btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:var(--shadow-md);}
+.social-btn:active{transform:scale(.94);}
+.social-btn i,.social-btn svg{position:relative;z-index:1;transition:transform .25s;}
+.social-btn:hover i,.social-btn:hover svg{transform:scale(1.1);}
+.social-btn.apple{color:#fff;border-color:#222;}
+.social-btn.apple i{z-index:1;}
+.social-btn.apple{background:linear-gradient(145deg,#2a2a2a,#0a0a0a);border-color:#333;}
+.social-btn.google{border-color:#e8e8e8;}
+.social-btn.phone{color:var(--orange);border-color:var(--orange-light);background:linear-gradient(135deg,#fff,var(--orange-light));}
+
+.auth-footer{text-align:center;font-size:12px;color:var(--gray);margin-top:24px;animation:fadeUp .5s var(--ease-out) .7s both;}
+.auth-footer a{color:var(--orange);font-weight:600;cursor:pointer;position:relative;}
+.auth-footer a::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+  background:var(--orange);transition:width .25s var(--ease-out);
+}
+.auth-footer a:hover::after{width:100%;}
+
+/* SVG scene part animations */
+.scene-dog-tail{transform-origin:70px 95px;animation:tailWag .4s ease-in-out infinite alternate;}
+@keyframes tailWag{from{transform:rotate(-8deg);}to{transform:rotate(12deg);}}
+.scene-leash{transform-origin:95px 110px;animation:leashSwing 2s ease-in-out infinite;}
+@keyframes leashSwing{0%,100%{transform:rotate(0deg);}50%{transform:rotate(3deg);}}
+.scene-person{animation:personBob 2.5s ease-in-out infinite;}
+@keyframes personBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+.scene-dog-body{animation:dogBob 2.5s ease-in-out infinite .1s;}
+.scene-sparkle{animation:sparkleTwinkle 2s ease-in-out infinite;}
+.scene-sparkle:nth-child(2){animation-delay:.5s;}
+.scene-sparkle:nth-child(3){animation-delay:1s;}
+@keyframes sparkleTwinkle{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+@keyframes sheetSlideUp{from{opacity:0;transform:translateY(48px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── Dashboard ── */
+.dash-header{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 20px 4px;gap:10px;position:relative;z-index:30;}
+.dash-header .loc-wrap{flex:1;min-width:0;position:relative;}
+.dash-header .loc-menu{z-index:40;min-width:200px;padding:6px;}
+.loc-search{
+  display:flex;align-items:center;gap:6px;padding:6px 8px;margin-bottom:4px;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg-bottom);
+}
+.loc-search i{font-size:10px;color:var(--gray);flex-shrink:0;}
+.loc-search input{
+  border:none;outline:none;background:transparent;font:inherit;font-size:10.5px;
+  color:var(--ink);width:100%;min-width:0;
+}
+.loc-search input::placeholder{color:var(--gray);}
+.loc-search.focused{border-color:rgba(232,130,74,.45);box-shadow:0 0 0 2px rgba(232,130,74,.12);}
+.loc-options{max-height:168px;overflow-y:auto;}
+.loc-options::-webkit-scrollbar{width:4px;}
+.loc-options::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px;}
+.loc-empty{display:none;padding:10px 8px;text-align:center;font-size:10px;color:var(--gray);}
+.loc-empty.show{display:block;}
+.loc-option.hidden{display:none;}
+button.location-block{
+  display:flex;align-items:flex-start;gap:8px;border:none;background:transparent;padding:0;
+  cursor:pointer;font-family:inherit;text-align:left;width:100%;
+}
+button.location-block:active{opacity:.85;}
+.location-block i{color:var(--orange);margin-top:2px;font-size:14px;flex-shrink:0;}
+.location-block .city{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:4px;}
+.location-block .sub{font-size:10.5px;color:var(--gray);margin-top:1px;text-align:left;}
+.loc-wrap.open .location-block .fa-chevron-down{transform:rotate(180deg);transition:transform .2s;}
+.dash-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:2px;}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--coral));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(232,130,74,.35);transition:transform .25s var(--ease-spring);animation:avatarPulse 3s ease-in-out infinite;}
+.user-avatar:active{transform:scale(.92);}
+@keyframes avatarPulse{0%,100%{box-shadow:0 4px 14px rgba(232,130,74,.35);}50%{box-shadow:0 4px 20px rgba(232,130,74,.55);}}
+
+.hero-banner{
+  margin:0 20px;border-radius:22px;overflow:hidden;height:148px;position:relative;z-index:1;
+  background:linear-gradient(135deg,#E8A86A 0%,#D4784A 50%,#C2632E 100%);
+  background-size:200% 200%;animation:heroGradient 6s ease infinite;
+  box-shadow:0 14px 32px rgba(212,120,74,.32);
+}
+@keyframes heroGradient{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.hero-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 55%);pointer-events:none;}
+.hero-banner .hero-dog{position:absolute;right:-10px;bottom:-18px;width:160px;height:160px;opacity:.95;animation:dogBob 3.5s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.15));}
+@keyframes dogBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.hero-banner .hero-text{position:absolute;left:16px;bottom:16px;color:#fff;z-index:2;}
+.hero-banner .hello{font-size:12px;opacity:.95;margin-bottom:2px;animation:fadeUp .5s var(--ease-out) .1s both;}
+.hero-banner h2{font-size:17px;font-weight:700;line-height:1.25;max-width:170px;animation:fadeUp .5s var(--ease-out) .18s both;}
+.hero-cta{
+  margin-top:10px;background:#fff;color:var(--orange);border:none;border-radius:999px;
+  padding:8px 16px;font-size:11px;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.15);transition:transform .2s var(--ease-spring),box-shadow .2s;
+  animation:fadeUp .5s var(--ease-out) .26s both;
+}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+
+.pet-carousel{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 8px;scroll-snap-type:x mandatory;scroll-behavior:smooth;}
+.pet-carousel::-webkit-scrollbar{display:none;}
+.pet-card-dash{
+  min-width:108px;background:#fff;border-radius:18px;padding:12px 10px;text-align:center;
+  box-shadow:var(--shadow-sm);scroll-snap-align:start;cursor:pointer;
+  transition:transform .25s var(--ease-spring),box-shadow .25s ease;
+}
+.pet-card-dash:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.pet-card-dash:active{transform:scale(.96);}
+.pet-card-dash .status{animation:statusGlow 2.5s ease-in-out infinite;}
+@keyframes statusGlow{0%,100%{opacity:1;}50%{opacity:.85;}}
+.pet-card-dash .pet-av{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;overflow:hidden;}
+.pet-card-dash .name{font-size:12.5px;font-weight:600;color:var(--ink);}
+.pet-card-dash .breed{font-size:10px;color:var(--gray);margin-top:1px;}
+.pet-card-dash .status{font-size:9px;font-weight:600;padding:4px 8px;border-radius:999px;margin-top:8px;display:inline-block;}
+.pet-card-dash.add{border:2px dashed var(--orange);background:rgba(255,255,255,.7);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:148px;}
+.pet-card-dash.add .plus{font-size:22px;color:var(--orange);margin-bottom:4px;}
+.pet-card-dash.add span{font-size:11px;font-weight:600;color:var(--orange);}
+
+.quick-needs{display:flex;justify-content:space-between;padding:0 20px;gap:8px;}
+.quick-need{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
+.quick-need:hover .qn-icon{transform:translateY(-4px) scale(1.05);}
+.quick-need:active .qn-icon{transform:scale(.92);}
+.qn-icon{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;transition:transform .3s var(--ease-spring),box-shadow .3s;}
+.quick-need:hover .qn-icon{box-shadow:var(--shadow-md);}
+.qn-icon .new-badge{position:absolute;top:-4px;right:-4px;background:var(--orange);color:#fff;font-size:7px;font-weight:700;padding:2px 5px;border-radius:999px;animation:badgePop 2s ease-in-out infinite;}
+@keyframes badgePop{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+
+.services-panel{margin:0 20px 16px;background:rgba(255,255,255,.65);backdrop-filter:blur(8px);border-radius:22px;padding:14px;box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.8);}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.service-card-dash{
+  background:#fff;border-radius:18px;padding:14px 12px;min-height:108px;position:relative;cursor:pointer;
+  transition:transform .3s var(--ease-spring),box-shadow .3s ease;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.service-card-dash::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,130,74,.06),transparent);opacity:0;transition:opacity .3s;}
+.service-card-dash:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.service-card-dash:hover::before{opacity:1;}
+.service-card-dash:hover .sc-icon{transform:scale(1.1) rotate(-4deg);}
+.service-card-dash:active{transform:scale(.97);}
+.service-card-dash .sc-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:10px;transition:transform .3s var(--ease-spring);}
+.service-card-dash .sc-menu{position:absolute;top:12px;right:10px;color:var(--gray);font-size:12px;opacity:.6;}
+.service-card-dash .sc-title{font-size:13px;font-weight:600;color:var(--ink);}
+.service-card-dash .sc-sub{font-size:10px;color:var(--gray);margin-top:3px;line-height:1.35;}
+.quick-need span{font-size:11px;font-weight:600;color:var(--ink);}
+
+/* ── User profile ── */
+.profile-hero{text-align:center;padding:20px 20px 8px;}
+.profile-hero .big-av{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 10px;
+  background:linear-gradient(135deg,var(--orange),var(--coral));
+  display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;
+  box-shadow:0 8px 24px rgba(232,130,74,.4);animation:avatarPulse 3s ease-in-out infinite;
+}
+.menu-list{margin:12px 20px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.menu-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s,transform .2s var(--ease-out);}
+.menu-item:hover{background:var(--orange-light);transform:translateX(3px);}
+.menu-item:last-child{border-bottom:none;}
+.menu-item:active{background:var(--orange-light);}
+.menu-item i.chev{color:var(--gray);font-size:11px;}
+.menu-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.menu-item > span:nth-child(2){flex:1;font-size:13px;font-weight:500;color:var(--ink);}
+
+/* ── Stagger entrance ── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.06s;}.reveal-d2{transition-delay:.12s;}.reveal-d3{transition-delay:.18s;}
+.reveal-d4{transition-delay:.24s;}.reveal-d5{transition-delay:.30s;}.reveal-d6{transition-delay:.36s;}
+.reveal-d7{transition-delay:.42s;}.reveal-d8{transition-delay:.48s;}.reveal-d9{transition-delay:.54s;}
+.reveal-d10{transition-delay:.60s;}.reveal-d11{transition-delay:.66s;}.reveal-d12{transition-delay:.72s;}
+
+.reveal-scale{opacity:0;transform:scale(.88);transition:opacity .5s var(--ease-out),transform .5s var(--ease-spring);}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+.reveal-left{opacity:0;transform:translateX(-20px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+
+/* ── Global micro-interactions ── */
+.stat-pill{transition:transform .25s var(--ease-spring),box-shadow .25s;}
+.stat-pill:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.stat-pill .v.counting{animation:countPop .4s var(--ease-spring);}
+@keyframes countPop{0%{transform:scale(1);}50%{transform:scale(1.15);}100%{transform:scale(1);}}
+
+.segmented{position:relative;overflow:hidden;}
+.segmented button{position:relative;z-index:1;transition:color .3s,transform .2s var(--ease-spring);}
+.segmented button.active{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;box-shadow:0 4px 12px rgba(232,130,74,.3);transform:scale(1.02);}
+
+.profile-avatar-wrap{position:relative;}
+.profile-avatar-wrap .avatar-slot{animation:avatarEntrance .7s var(--ease-spring) both;border:4px solid #fff;box-shadow:0 8px 24px rgba(44,42,38,.12);}
+.profile-avatar-wrap::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px dashed var(--orange);opacity:.35;
+  animation:orbitSpin 12s linear infinite;
+}
+@keyframes avatarEntrance{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+@keyframes orbitSpin{to{transform:rotate(360deg);}}
+
+.trait-chip{animation:chipIn .4s var(--ease-out) both;}
+.trait-chip:nth-child(1){animation-delay:.1s;}.trait-chip:nth-child(2){animation-delay:.15s;}
+.trait-chip:nth-child(3){animation-delay:.2s;}.trait-chip:nth-child(4){animation-delay:.25s;}
+@keyframes chipIn{from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);}}
+
+.checkbox.checked{animation:checkBounce .35s var(--ease-spring);}
+@keyframes checkBounce{0%{transform:scale(1);}40%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+.date-chip,.time-chip{transition:all .25s var(--ease-spring);}
+.date-chip.active,.time-chip.active{
+  background:linear-gradient(135deg,var(--orange),var(--coral));
+  transform:scale(1.06);box-shadow:0 4px 14px rgba(232,130,74,.35);
+}
+
+.emergency-strip{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;
+  background:linear-gradient(120deg,var(--coral-light),#fff);
+  border:1px solid rgba(240,119,90,.2);
+  animation:emergencyPulse 3s ease-in-out infinite;
+}
+.emergency-strip-icon{
+  width:30px;height:30px;border-radius:9px;background:var(--coral);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+}
+.emergency-strip-text{flex:1;min-width:0;line-height:1.2;}
+.emergency-strip-title{display:block;font-size:11px;font-weight:600;color:var(--ink);}
+.emergency-strip-sub{display:block;font-size:9px;color:var(--ink-soft);margin-top:1px;}
+.emergency-strip-btn{
+  background:var(--coral);color:#fff;border:none;border-radius:999px;
+  padding:5px 10px;font-size:10px;font-weight:600;cursor:pointer;flex-shrink:0;
+  transition:transform .15s var(--ease-spring);
+}
+.emergency-strip-btn:active{transform:scale(.94);}
+@keyframes emergencyPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,119,90,.12);}50%{box-shadow:0 0 0 4px rgba(240,119,90,0);}}
+
+.vet-locate{display:flex;flex-direction:column;gap:6px;}
+.loc-wrap{position:relative;}
+.loc-picker{
+  width:100%;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:600;color:var(--ink);
+  cursor:pointer;font-family:inherit;text-align:left;
+}
+.loc-picker>i:first-child{color:var(--orange);font-size:11px;flex-shrink:0;}
+.loc-picker span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.loc-picker .loc-chevron{font-size:8px;color:var(--gray);flex-shrink:0;transition:transform .2s;}
+.loc-wrap.open .loc-chevron{transform:rotate(180deg);}
+.loc-menu{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:8;background:#fff;border-radius:12px;
+  border:1px solid var(--line);box-shadow:var(--shadow-md);padding:4px;opacity:0;pointer-events:none;
+  transform:translateY(-4px);transition:opacity .2s,transform .2s;
+}
+.loc-wrap.open .loc-menu{opacity:1;pointer-events:auto;transform:translateY(0);}
+.loc-option{
+  display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:none;background:transparent;
+  border-radius:8px;font-size:10.5px;font-weight:500;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;
+}
+.loc-option i{color:var(--orange);font-size:10px;width:12px;}
+.loc-option.active{background:var(--orange-light);color:var(--orange-dark);font-weight:600;}
+.loc-option:not(.active):hover{background:var(--bg-bottom);}
+.dist-slider-wrap{display:flex;flex-direction:column;gap:5px;}
+.dist-slider-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.dist-slider-head .dist-label{font-size:9px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.03em;}
+.dist-value{font-size:10.5px;font-weight:700;color:var(--teal);white-space:nowrap;}
+.dist-slider-track{position:relative;height:22px;display:flex;align-items:center;touch-action:none;}
+.dist-slider-bg{position:absolute;left:0;right:0;height:5px;border-radius:999px;background:var(--line);}
+.dist-slider-fill{
+  position:absolute;left:0;height:5px;border-radius:999px;pointer-events:none;width:0%;
+  background:linear-gradient(90deg,var(--teal),var(--orange));transition:width .08s linear;
+}
+.dist-range{
+  position:relative;z-index:2;width:100%;height:22px;margin:0;padding:0;
+  -webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;
+}
+.dist-range:focus{outline:none;}
+.dist-range::-webkit-slider-runnable-track{height:5px;background:transparent;border:none;}
+.dist-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;
+  border:2px solid var(--teal);box-shadow:0 2px 8px rgba(47,182,160,.35);margin-top:-5.5px;
+}
+.dist-range::-moz-range-track{height:5px;background:transparent;border:none;}
+.dist-range::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--teal);
+  box-shadow:0 2px 8px rgba(47,182,160,.35);
+}
+.dist-slider-marks{display:flex;justify-content:space-between;font-size:8px;color:var(--gray);font-weight:500;padding:0 1px;}
+
+.featured-banner{
+  border-radius:22px;overflow:hidden;position:relative;height:150px;
+  background:linear-gradient(135deg,var(--purple),var(--coral));
+  background-size:200% 200%;animation:heroGradient 5s ease infinite;
+}
+.featured-banner .sparkle{animation:sparkleTwinkle 2s ease-in-out infinite;}
+.featured-banner .avatar-slot{animation:dogBob 3.5s ease-in-out infinite;}
+
+.footer-bar{
+  animation:footerSlideUp .5s var(--ease-spring) both;
+  background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);
+}
+@keyframes footerSlideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+#grooming-total.price-bump{animation:countPop .35s var(--ease-spring);}
+
+.booking-sheet .check-icon{animation:successPop .5s var(--ease-spring);}
+@keyframes successPop{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
+
+.action-circle{transition:transform .2s var(--ease-spring),box-shadow .2s;}
+.action-circle:hover{transform:scale(1.1);box-shadow:var(--shadow-md);}
+.action-circle.like-pulse{animation:heartPulse .4s var(--ease-spring);}
+@keyframes heartPulse{0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+.match-avatar{transition:transform .25s var(--ease-spring);}
+.match-avatar:hover{transform:scale(1.08);}
+
+.gallery-item{transition:transform .25s var(--ease-spring),box-shadow .25s;border-radius:14px;overflow:hidden;}
+.gallery-item:hover{transform:scale(1.05);box-shadow:var(--shadow-md);}
+
+.product-thumb{transition:transform .3s var(--ease-spring);}
+.product-card:hover .product-thumb{transform:scale(1.05);}
+
+.add-btn{transition:transform .2s var(--ease-spring),background .2s;}
+.add-btn.added{background:var(--green)!important;animation:checkBounce .35s var(--ease-spring);}
+
+.cart-badge.show{animation:cartPop .4s var(--ease-spring);}
+@keyframes cartPop{0%{transform:scale(0);}60%{transform:scale(1.3);}100%{transform:scale(1);}}
+
+.vax-row{transition:transform .2s,background .2s;border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px;}
+.vax-row:hover{background:var(--orange-light);transform:translateX(4px);}
+
+.doctor-avatar{transition:transform .3s var(--ease-spring);}
+.doctor-card:hover .doctor-avatar{transform:rotate(-4deg) scale(1.05);}
+
+.icon-tile{transition:transform .25s var(--ease-spring),box-shadow .25s;}
+.quick-action:hover .icon-tile{transform:translateY(-4px) rotate(-3deg);box-shadow:var(--shadow-md);}
+
+.menu-item .menu-icon{transition:transform .25s var(--ease-spring);}
+.menu-item:hover .menu-icon{transform:scale(1.1) rotate(-5deg);}
+
+.empty-state{animation:fadeUp .5s var(--ease-out);}
+.empty-state i{animation:floatWalk 3s ease-in-out infinite;display:inline-block;}
+
+.page-header{transition:opacity .4s,transform .4s;}
+.screen.active .page-header{animation:fadeUp .45s var(--ease-out) both;}
+
+.bubble-shower .bubble{animation:floaty 3s ease-in-out infinite alternate;}
+
+.list-stagger .anim-item{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);}
+.list-stagger.visible .anim-item{opacity:1;transform:translateY(0);}
+.list-stagger.visible .anim-item:nth-child(1){transition-delay:.05s;}
+.list-stagger.visible .anim-item:nth-child(2){transition-delay:.1s;}
+.list-stagger.visible .anim-item:nth-child(3){transition-delay:.15s;}
+.list-stagger.visible .anim-item:nth-child(4){transition-delay:.2s;}
+.list-stagger.visible .anim-item:nth-child(5){transition-delay:.25s;}
+.list-stagger.visible .anim-item:nth-child(6){transition-delay:.3s;}
+
+.section-label .link{transition:color .2s,transform .2s;display:inline-block;}
+.section-label .link:hover{color:var(--coral);transform:translateX(2px);}
+.product-card,.doctor-card{transition:transform .25s var(--ease-out),box-shadow .25s;}
+.product-card:hover,.doctor-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+
+.profile-tab-content .card{animation:tabFadeIn .45s var(--ease-out) both;}
+@keyframes tabFadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.swipe-card.reveal-scale.visible{animation:cardPop .55s var(--ease-spring) both;}
+@keyframes cardPop{from{opacity:0;transform:scale(.92) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+.filter-chips .chip{transition:transform .2s var(--ease-spring),background .2s,box-shadow .2s;}
+.filter-chips .chip.active{animation:chipSelect .3s var(--ease-spring);}
+
+.filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 20px 2px;}
+.filter-tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 2px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:9.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;text-align:center;line-height:1.15;
+  box-shadow:0 2px 6px rgba(44,42,38,0.04);
+  transition:transform .15s var(--ease-spring),background .2s,box-shadow .2s,border-color .2s,color .2s;
+}
+.filter-tile i{font-size:12px;line-height:1;opacity:.85;}
+.filter-tile span{display:block;word-break:break-word;}
+.filter-tile.active{
+  background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px rgba(232,130,74,.3);
+}
+.filter-tile.active i{opacity:1;}
+.filter-chips .filter-tile{transition:transform .15s var(--ease-spring),background .2s,box-shadow .2s;}
+.filter-chips .filter-tile.active{animation:chipSelect .3s var(--ease-spring);}
+.filter-tile:active{transform:scale(.96);}
+
+.pet-filter-label{font-size:11px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;padding:0 20px;margin-top:10px;}
+.pet-switch .chip{transition:transform .2s var(--ease-spring),background .2s,box-shadow .2s;}
+.pet-switch .chip.active{animation:chipSelect .3s var(--ease-spring);}
+.pet-switch .chip .avatar-slot{box-shadow:none;}
+.vet-dist-slider{padding:0 20px;margin-top:6px;}
+.vet-dist-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px;
+}
+.vet-dist-top .pet-filter-label{padding:0;margin:0;flex-shrink:0;}
+.vet-loc-inline{
+  display:flex;align-items:center;gap:4px;min-width:0;max-width:62%;
+  font-size:10.5px;font-weight:600;color:var(--ink-soft);
+}
+.vet-loc-inline i{color:var(--orange);font-size:9px;flex-shrink:0;}
+.vet-loc-inline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@keyframes chipSelect{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+.service-row{transition:transform .2s,background .2s;border-radius:12px;}
+.service-row:hover{background:var(--orange-light);transform:translateX(3px);}
+
+.event-card .date-badge{transition:transform .25s var(--ease-spring);}
+.event-card:hover .date-badge{transform:scale(1.08) rotate(-3deg);}
+
+.btn-pill-sm.going{animation:checkBounce .35s var(--ease-spring);}
+
+.search-bar.focused{animation:searchPulse .4s var(--ease-out);}
+@keyframes searchPulse{0%{box-shadow:0 0 0 0 rgba(232,130,74,.25);}100%{box-shadow:0 0 0 4px rgba(232,130,74,0);}}
+
+#screen-signup .login-field:nth-of-type(3){animation-delay:.49s;}
+#screen-signup .signin-btn{animation:fadeUp .5s var(--ease-out) .55s both;}
+.ripple-fx{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none;}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+.signin-btn.loading{pointer-events:none;opacity:.9;}
+.signin-btn.loading::after{animation:none;}
+.signin-btn.loading::before{content:'';position:absolute;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;right:18px;top:50%;margin-top:-9px;animation:spin .7s linear infinite;z-index:2;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+
+.phone-screen.dark-mode{--bg-top:#1a1816;--bg-bottom:#242220;--ink:#F5F0EA;--ink-soft:#B8B0A6;--gray:#8A8278;--line:#3A3632;background:linear-gradient(180deg,#1a1816 0,#242220 260px,#2C2A26 260px);}
+.phone-screen.dark-mode .card,.phone-screen.dark-mode .login-sheet,.phone-screen.dark-mode .bottom-nav,.phone-screen.dark-mode .footer-bar,.phone-screen.dark-mode .pet-card-dash,.phone-screen.dark-mode .service-card-dash,.phone-screen.dark-mode .menu-list{background:#2C2A26;}
+.phone-screen.dark-mode .icon-btn{background:#3A3632;}
+.phone-screen.dark-mode #screen-login .screen-scroll{background:linear-gradient(165deg,#1a1816 0%,#242220 50%,#2C2A26 100%)!important;}
+.phone-screen.dark-mode .login-brand{-webkit-text-fill-color:var(--ink);background:none;color:var(--ink);}
+.phone-screen.dark-mode .login-top-bg img{opacity:.08;}
+.phone-screen.dark-mode .filter-tile{background:#2C2A26;border-color:#3A3632;}
+.phone-screen.dark-mode .emergency-strip{background:linear-gradient(120deg,rgba(240,119,90,.15),#2C2A26);}
+.phone-screen.dark-mode .loc-picker,.phone-screen.dark-mode .loc-menu{background:#2C2A26;border-color:#3A3632;}
+.phone-screen.dark-mode .vet-loc-inline{color:#C9C2B8;}
+.phone-screen.dark-mode .vet-loc-inline span{color:#F5F0E8;}
+.phone-screen.dark-mode .loc-search{background:#242220;border-color:#3A3632;}
+.phone-screen.dark-mode .loc-search input{color:#F5F0E8;}
+.phone-screen.dark-mode .dist-slider-bg{background:#3A3632;}
+.phone-screen.dark-mode .dist-range::-webkit-slider-thumb{background:#2C2A26;}
+.phone-screen.dark-mode .loc-option:not(.active):hover{background:#3A3632;}
+.phone-screen.dark-mode .login-paw{color:rgba(232,130,74,.08);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i class="fa-solid fa-paw"></i><span>Zio</span></div>
+  <div class="brand-sub">Polished UI with motion — sign in to explore the full flow</div>
+
+  <div class="mockup-tabs">
+    <div class="mockup-tab active" id="tab-login" onclick="showScreen('login')"><i class="fa-solid fa-right-to-bracket"></i>Login</div>
+    <div class="mockup-tab" id="tab-dashboard" onclick="showScreen('dashboard')"><i class="fa-solid fa-house"></i>Home</div>
+    <div class="mockup-tab" id="tab-explore" onclick="showScreen('explore')"><i class="fa-solid fa-compass"></i>Explore</div>
+    <div class="mockup-tab" id="tab-profile" onclick="showScreen('profile')"><i class="fa-solid fa-paw"></i>Pet Profile</div>
+    <div class="mockup-tab" id="tab-vet" onclick="showScreen('vet')"><i class="fa-solid fa-stethoscope"></i>Veterinary</div>
+    <div class="mockup-tab" id="tab-grooming" onclick="showScreen('grooming')"><i class="fa-solid fa-shower"></i>Grooming</div>
+    <div class="mockup-tab" id="tab-food" onclick="showScreen('food')"><i class="fa-solid fa-bowl-food"></i>Pet Food</div>
+    <div class="mockup-tab" id="tab-mating" onclick="showScreen('mating')"><i class="fa-solid fa-heart"></i>Mating</div>
+    <div class="mockup-tab" id="tab-events" onclick="showScreen('events')"><i class="fa-solid fa-shirt"></i>Events</div>
+  </div>
+
+  <div class="phone-shell">
+    <div class="phone-island"></div>
+    <div class="phone-screen" id="phone-screen">
+
+      <!-- LOGIN -->
+      <div class="screen screen-auth active" id="screen-login">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+
+          <div class="login-top">
+            <div class="login-top-bg">
+              <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="" loading="lazy">
+              <div class="login-blob b1"></div>
+              <div class="login-blob b2"></div>
+            </div>
+            <div class="login-paws">
+              <i class="fa-solid fa-paw login-paw"></i>
+              <i class="fa-solid fa-paw login-paw"></i>
+              <i class="fa-solid fa-paw login-paw"></i>
+              <i class="fa-solid fa-paw login-paw"></i>
+            </div>
+            <button class="icon-btn" style="position:absolute;top:52px;right:20px;z-index:5;" onclick="toggleDarkMode()" id="dark-toggle-login"><i class="fa-solid fa-moon"></i></button>
+            <div class="login-brand-row" style="margin-top:8px;">
+              <div class="login-brand-icon"><i class="fa-solid fa-paw"></i></div>
+              <div>
+                <div class="login-welcome">Welcome</div>
+                <div class="login-brand">Zio</div>
+              </div>
+            </div>
+            <div class="login-tagline"><i class="fa-solid fa-heart" style="color:var(--coral);font-size:9px;"></i> Your pet's happy place</div>
+            <div class="login-scene" id="login-illustration"></div>
+          </div>
+
+          <div class="login-sheet">
+            <div class="login-sheet-handle"></div>
+            <div class="login-field">
+              <label><i class="fa-regular fa-envelope"></i> Email</label>
+              <div class="login-input-wrap">
+                <input type="email" id="login-email" placeholder="Enter Your Mail" value="anu@zio.pet" autocomplete="email">
+                <span class="field-icon"><i class="fa-solid fa-check"></i></span>
+              </div>
+            </div>
+            <div class="login-field">
+              <label><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="login-input-wrap">
+                <div class="pw-wrap">
+                  <input type="password" id="login-password" placeholder="Enter your password" value="password123" autocomplete="current-password">
+                  <button type="button" class="pw-toggle" onclick="togglePassword('login-password', this)" aria-label="Toggle password"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+            </div>
+            <span class="forgot-link" onclick="showToast('Reset link sent to your email','info')">Forgot Password? <i class="fa-solid fa-arrow-right"></i></span>
+            <button class="btn-primary signin-btn" id="signin-btn" onclick="doLogin(event)"><span>Sign In</span><i class="fa-solid fa-arrow-right btn-arrow"></i></button>
+            <div class="divider-or"><i class="fa-solid fa-paw" style="font-size:9px;opacity:.5;"></i> Or Login with <i class="fa-solid fa-paw" style="font-size:9px;opacity:.5;"></i></div>
+            <div class="social-row">
+              <button type="button" class="social-btn apple" onclick="socialLogin('Apple', event)" aria-label="Sign in with Apple"><i class="fa-brands fa-apple"></i></button>
+              <button type="button" class="social-btn google" onclick="socialLogin('Google', event)" aria-label="Sign in with Google">
+                <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              </button>
+              <button type="button" class="social-btn phone" onclick="socialLogin('Phone', event)" aria-label="Sign in with phone"><i class="fa-solid fa-mobile-screen-button"></i></button>
+            </div>
+            <div class="auth-footer">Don't have an account? <a onclick="showScreen('signup')">Sign Up</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="screen screen-auth" id="screen-signup">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="login-top" style="min-height:160px;">
+            <button class="icon-btn reveal reveal-d1" style="position:absolute;top:52px;left:20px;" onclick="showScreen('login')"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="login-welcome reveal reveal-d2" style="margin-top:40px;">Join the pack</div>
+            <div class="login-brand reveal reveal-d3" style="font-size:34px;">Zio</div>
+            <div class="login-tagline reveal reveal-d4" style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Create your pet care account</div>
+            <div class="login-scene reveal-scale" style="height:90px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:16px;">
+              <div class="avatar-slot" data-pet="golden" style="width:56px;height:56px;animation:dogBob 3s ease-in-out infinite;"></div>
+              <div class="avatar-slot" data-pet="pug" style="width:48px;height:48px;margin-top:12px;animation:dogBob 3.5s ease-in-out infinite .5s;"></div>
+              <div class="avatar-slot" data-pet="persian" style="width:52px;height:52px;animation:dogBob 4s ease-in-out infinite 1s;"></div>
+            </div>
+          </div>
+          <div class="login-sheet">
+            <div class="login-sheet-handle"></div>
+            <div class="login-field"><label><i class="fa-solid fa-user"></i> Full Name</label><div class="login-input-wrap"><input type="text" placeholder="Enter your name"></div></div>
+            <div class="login-field"><label><i class="fa-solid fa-envelope"></i> Email</label><div class="login-input-wrap"><input type="email" placeholder="Enter your email"></div></div>
+            <div class="login-field"><label><i class="fa-solid fa-lock"></i> Password</label><div class="login-input-wrap pw-wrap"><input type="password" id="signup-password" placeholder="Create password"><button class="pw-toggle" onclick="togglePassword('signup-password', this)"><i class="fa-regular fa-eye"></i></button></div></div>
+            <button class="btn-primary signin-btn" style="animation-delay:.55s;" onclick="doSignup(event)">Create Account</button>
+            <div class="auth-footer reveal reveal-d6" style="margin-top:18px;">Already have an account? <a onclick="showScreen('login')">Sign In</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD / HOME -->
+      <div class="screen" id="screen-dashboard">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="dash-header reveal">
+            <div class="loc-wrap" id="home-loc-wrap">
+              <button type="button" class="location-block" id="home-location-btn">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <div class="city"><span id="home-location-city">Kowdiar</span> <i class="fa-solid fa-chevron-down" style="font-size:9px;color:var(--gray);"></i></div>
+                  <div class="sub" id="home-location-sub">Trivandrum</div>
+                </div>
+              </button>
+              <div class="loc-menu" id="home-loc-menu"></div>
+            </div>
+            <div class="dash-actions">
+              <button class="icon-btn" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
+              <div class="user-avatar" onclick="showScreen('user')">AK</div>
+            </div>
+          </div>
+          <div class="hero-banner reveal reveal-d1">
+            <div class="hero-dog" id="hero-dog"></div>
+            <div class="hero-text">
+              <div class="hello">Hello, Anu 👋</div>
+              <h2>Care for your best friend.</h2>
+              <button class="hero-cta" onclick="showScreen('explore')">Explore Services</button>
+            </div>
+          </div>
+          <div class="section-label reveal reveal-d2" style="margin-top:16px;">My Pets <span class="link" onclick="showScreen('profile')">See All</span></div>
+          <div class="pet-carousel reveal reveal-d3" id="pet-carousel"></div>
+          <div class="section-label reveal reveal-d4">Quick Needs</div>
+          <div class="quick-needs reveal reveal-d5" id="quick-needs"></div>
+          <div class="section-label reveal reveal-d6" style="margin-top:16px;">All Services <span class="link" onclick="showScreen('explore')">See All</span></div>
+          <div class="services-panel reveal reveal-d7"><div class="services-grid" id="dash-services"></div></div>
+        </div>
+        <div class="bottom-nav" data-nav="main">
+          <div class="nav-item active" data-nav-target="dashboard"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item" data-nav-target="explore"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item" data-nav-target="user"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- EXPLORE / ALL SERVICES -->
+      <div class="screen" id="screen-explore">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Explore</span>
+            <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="section-label reveal reveal-d1" style="margin-top:6px;">Quick Needs</div>
+          <div class="quick-needs reveal reveal-d2" id="explore-quick-needs"></div>
+          <div class="section-label reveal reveal-d3" style="margin-top:16px;">All Services <span class="link">See All</span></div>
+          <div class="services-panel reveal reveal-d4" style="margin-bottom:20px;"><div class="services-grid" id="explore-services"></div></div>
+        </div>
+        <div class="bottom-nav" data-nav="main">
+          <div class="nav-item" data-nav-target="dashboard"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item active" data-nav-target="explore"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item" data-nav-target="user"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- USER PROFILE -->
+      <div class="screen" id="screen-user">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="profile-hero reveal">
+            <div class="big-av reveal-scale">AK</div>
+            <div style="font-size:18px;font-weight:700;color:var(--ink);" class="reveal reveal-d1">Anu Krishnan</div>
+            <div style="font-size:12px;color:var(--gray);margin-top:2px;" class="reveal reveal-d2">anu@zio.pet · Trivandrum</div>
+          </div>
+          <div class="menu-list reveal reveal-d3 list-stagger">
+            <div class="menu-item anim-item" onclick="showScreen('profile')"><span class="menu-icon" style="background:var(--orange-light);color:var(--orange);"><i class="fa-solid fa-paw"></i></span><span>My Pets</span><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="menu-item anim-item" onclick="showToast('Orders coming soon','info')"><span class="menu-icon" style="background:var(--blue-light);color:var(--blue);"><i class="fa-solid fa-box"></i></span><span>My Orders</span><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="menu-item anim-item" onclick="showToast('Appointments saved','info')"><span class="menu-icon" style="background:var(--teal-light);color:var(--teal);"><i class="fa-solid fa-calendar-check"></i></span><span>Appointments</span><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="menu-item anim-item" onclick="toggleDarkMode()"><span class="menu-icon" style="background:var(--purple-light);color:var(--purple);"><i class="fa-solid fa-moon"></i></span><span>Dark Mode</span><i class="fa-solid fa-chevron-right chev"></i></div>
+            <div class="menu-item anim-item" onclick="doLogout()"><span class="menu-icon" style="background:var(--coral-light);color:var(--coral);"><i class="fa-solid fa-right-from-bracket"></i></span><span>Log Out</span><i class="fa-solid fa-chevron-right chev"></i></div>
+          </div>
+        </div>
+        <div class="bottom-nav" data-nav="main">
+          <div class="nav-item" data-nav-target="dashboard"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item" data-nav-target="explore"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item active" data-nav-target="user"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- PET PROFILE -->
+      <div class="screen" id="screen-profile">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Pet Profile</span>
+            <div class="header-actions">
+              <button class="icon-btn"><i class="fa-solid fa-share-nodes"></i></button>
+              <button class="icon-btn"><i class="fa-solid fa-pen"></i></button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:center;padding:8px 20px 0;" class="profile-avatar-wrap reveal-scale">
+            <div class="avatar-slot" data-pet="pug" style="width:100px;height:100px;"></div>
+            <div style="font-size:20px;font-weight:700;color:var(--ink);margin-top:10px;" class="reveal reveal-d1">Bella</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin-top:2px;" class="reveal reveal-d2">Pug · Female · 2.5 yrs</div>
+          </div>
+
+          <div class="stat-row reveal reveal-d3">
+            <div class="stat-pill"><div class="v">8.2 kg</div><div class="l">Weight</div></div>
+            <div class="stat-pill"><div class="v"><i class="fa-solid fa-check" style="color:var(--green);"></i></div><div class="l">Vaccinated</div></div>
+            <div class="stat-pill"><div class="v" style="color:var(--green);">98%</div><div class="l">Health</div></div>
+          </div>
+
+          <div class="chip-row reveal reveal-d4" style="margin-top:10px;" id="profile-quick-actions">
+            <div class="quick-action" data-go="vet" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:64px;"><div class="icon-tile" style="background:var(--teal-light);color:var(--teal);"><i class="fa-solid fa-stethoscope"></i></div><span style="font-size:10px;color:var(--ink-soft);text-align:center;">Book Vet</span></div>
+            <div class="quick-action" data-go="grooming" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:64px;"><div class="icon-tile" style="background:var(--purple-light);color:var(--purple);"><i class="fa-solid fa-shower"></i></div><span style="font-size:10px;color:var(--ink-soft);text-align:center;">Grooming</span></div>
+            <div class="quick-action" data-go="food" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:64px;"><div class="icon-tile" style="background:var(--coral-light);color:var(--coral);"><i class="fa-solid fa-bowl-food"></i></div><span style="font-size:10px;color:var(--ink-soft);text-align:center;">Diet Plan</span></div>
+            <div class="quick-action" data-go="events" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:64px;"><div class="icon-tile" style="background:var(--amber-light);color:var(--amber);"><i class="fa-solid fa-file-medical"></i></div><span style="font-size:10px;color:var(--ink-soft);text-align:center;">Events</span></div>
+          </div>
+
+          <div class="segmented reveal reveal-d5">
+            <button class="active" id="ptab-about" onclick="showProfileTab('about')">About</button>
+            <button id="ptab-health" onclick="showProfileTab('health')">Health</button>
+            <button id="ptab-gallery" onclick="showProfileTab('gallery')">Gallery</button>
+          </div>
+
+          <div class="h-pad profile-tab-content" id="profile-about">
+            <div class="card reveal reveal-d1">
+              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;">About Bella</div>
+              <div style="font-size:12px;color:var(--ink-soft);line-height:1.6;">Playful and affectionate, Bella loves long walks and belly rubs. She's the friendliest face at the dog park.</div>
+              <div style="margin-top:12px;">
+                <span class="trait-chip">Friendly</span><span class="trait-chip">Playful</span><span class="trait-chip">Vaccinated</span><span class="trait-chip">Good with kids</span>
+              </div>
+            </div>
+            <div class="card reveal reveal-d2" style="margin-top:12px;display:flex;align-items:center;gap:12px;">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">AK</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:600;color:var(--ink);">Anu Krishnan</div>
+                <div style="font-size:10.5px;color:var(--gray);">Owner since 2024</div>
+              </div>
+              <button class="icon-btn"><i class="fa-solid fa-comment-dots"></i></button>
+            </div>
+          </div>
+
+          <div class="h-pad profile-tab-content" id="profile-health" style="display:none;">
+            <div class="card" style="display:flex;align-items:center;gap:14px;">
+              <div class="ring"><div class="ring-inner">98%</div></div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink);">Overall health</div>
+                <div style="font-size:11px;color:var(--ink-soft);margin-top:2px;">Last checkup: Jun 10, 2026</div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;">Vaccinations</div>
+              <div class="vax-row"><i class="fa-solid fa-syringe" style="color:var(--green);width:16px;"></i><span style="font-size:12px;color:var(--ink);">Rabies</span><span class="status-badge" style="background:var(--green-light);color:var(--green);">Up to date</span></div>
+              <div class="vax-row"><i class="fa-solid fa-syringe" style="color:var(--amber);width:16px;"></i><span style="font-size:12px;color:var(--ink);">Deworming</span><span class="status-badge" style="background:var(--amber-light);color:var(--amber);">Due in 12 days</span></div>
+              <div class="vax-row"><i class="fa-solid fa-syringe" style="color:var(--green);width:16px;"></i><span style="font-size:12px;color:var(--ink);">Tick &amp; Flea</span><span class="status-badge" style="background:var(--green-light);color:var(--green);">Up to date</span></div>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:13px;font-weight:600;color:var(--ink);">Weight trend</span>
+                <span style="font-size:11px;color:var(--gray);">6 months</span>
+              </div>
+              <div class="weight-chart">
+                <div class="bar" style="height:55%;"></div><div class="bar" style="height:62%;"></div><div class="bar" style="height:58%;"></div><div class="bar" style="height:70%;"></div><div class="bar" style="height:66%;"></div><div class="bar current" style="height:78%;"></div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px;">
+              <div class="icon-tile" style="background:var(--orange-light);color:var(--orange-dark);"><i class="fa-solid fa-calendar-days"></i></div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:600;color:var(--ink);">Vet checkup · Jun 28, 10:30 AM</div>
+                <div style="font-size:10.5px;color:var(--gray);">Sunrise Pet Clinic</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-pad profile-tab-content" id="profile-gallery" style="display:none;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;" id="gallery-grid"></div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- VETERINARY -->
+      <div class="screen" id="screen-vet">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Veterinary</span>
+            <button class="icon-btn"><i class="fa-solid fa-sliders"></i></button>
+          </div>
+          <div class="pet-filter-label reveal reveal-d1">Select pet</div>
+          <div class="chip-row pet-switch pet-filter reveal reveal-d1" style="margin-top:6px;" id="vet-pets" data-pet-screen="vet"></div>
+          <div class="vet-dist-slider reveal reveal-d1" style="margin-top:8px;">
+            <div class="vet-dist-top">
+              <span class="pet-filter-label">Distance</span>
+              <span class="vet-loc-inline"><i class="fa-solid fa-location-dot"></i><span id="vet-current-location">Kowdiar, Trivandrum</span></span>
+            </div>
+            <div class="dist-slider-wrap">
+              <div class="dist-slider-head">
+                <span class="dist-label">Radius</span>
+                <span class="dist-value" id="vet-dist-value">All distances</span>
+              </div>
+              <div class="dist-slider-track">
+                <div class="dist-slider-bg"></div>
+                <div class="dist-slider-fill" id="vet-dist-fill"></div>
+                <input type="range" class="dist-range" id="vet-dist-range" min="0" max="50" step="1" value="0" aria-label="Search radius up to 50 kilometers">
+              </div>
+              <div class="dist-slider-marks">
+                <span>All</span><span>25 km</span><span>50 km</span>
+              </div>
+            </div>
+          </div>
+          <div class="h-pad reveal reveal-d1" style="margin-top:6px;">
+            <div class="search-bar" id="vet-search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="vet-search" placeholder="Search doctors, clinics, area..." autocomplete="off"></div>
+          </div>
+          <div class="h-pad reveal reveal-d1" style="margin-top:8px;">
+            <div class="emergency-strip">
+              <div class="emergency-strip-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <div class="emergency-strip-text">
+                <span class="emergency-strip-title">24/7 Emergency Care</span>
+                <span class="emergency-strip-sub">Instant vet connect</span>
+              </div>
+              <button class="emergency-strip-btn">Call</button>
+            </div>
+          </div>
+          <div class="section-label reveal" id="vet-list-label">Nearest vets <span class="link" id="vet-result-meta">· Kowdiar</span></div>
+          <div class="h-pad list-stagger" id="vet-list"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- GROOMING -->
+      <div class="screen" id="screen-grooming">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Grooming</span>
+            <button class="icon-btn"><i class="fa-solid fa-sliders"></i></button>
+          </div>
+          <div class="pet-filter-label reveal reveal-d1">Select pet</div>
+          <div class="chip-row pet-switch pet-filter reveal reveal-d1" style="margin-top:6px;" id="grooming-pets" data-pet-screen="grooming"></div>
+          <div style="display:flex;justify-content:center;gap:10px;padding:10px 20px 2px;" class="bubble-shower reveal">
+            <div class="bubble" style="width:12px;height:12px;animation-delay:0s;"></div>
+            <div class="bubble" style="width:20px;height:20px;margin-top:-8px;animation-delay:.4s;"></div>
+            <div class="bubble" style="width:9px;height:9px;margin-top:6px;animation-delay:.8s;"></div>
+            <div class="bubble" style="width:15px;height:15px;margin-top:-2px;animation-delay:.2s;"></div>
+          </div>
+          <div class="section-label reveal reveal-d2">Choose services</div>
+          <div class="h-pad reveal reveal-d3"><div class="card list-stagger" id="grooming-list"></div></div>
+          <div class="section-label reveal reveal-d4">Choose date</div>
+          <div class="chip-row reveal reveal-d5" id="date-row"></div>
+          <div class="section-label reveal reveal-d6">Choose time</div>
+          <div class="h-pad reveal reveal-d7" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;" id="time-row"></div>
+          <div style="height:90px;"></div>
+        </div>
+        <div class="footer-bar">
+          <div style="flex:1;">
+            <div style="font-size:10px;color:var(--gray);">Total</div>
+            <div style="font-size:16px;font-weight:700;color:var(--ink);transition:transform .2s;" id="grooming-total">₹0</div>
+          </div>
+          <button class="btn-primary" style="width:auto;padding:13px 22px;" id="grooming-book-btn">Book Appointment</button>
+        </div>
+        <div class="booking-sheet" id="grooming-confirm">
+          <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+          <div style="text-align:center;font-size:14px;font-weight:600;color:var(--ink);">Appointment booked!</div>
+          <div style="text-align:center;font-size:11px;color:var(--ink-soft);margin-top:4px;" id="booking-summary"></div>
+          <button class="btn-primary" style="margin-top:14px;" onclick="closeBookingSheet()">Done</button>
+        </div>
+      </div>
+
+      <!-- PET FOOD -->
+      <div class="screen" id="screen-food">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Pet Food</span>
+            <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cart-badge">0</span></button>
+          </div>
+          <div class="pet-filter-label reveal reveal-d1">Select pet</div>
+          <div class="chip-row pet-switch pet-filter reveal reveal-d1" style="margin-top:6px;" id="food-pets" data-pet-screen="food"></div>
+          <div class="h-pad reveal" style="margin-top:6px;" id="food-recommend-wrap">
+            <div class="card" style="background:linear-gradient(120deg,var(--orange-light),#fff);display:flex;align-items:center;gap:12px;transition:transform .25s var(--ease-spring);" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+              <div class="avatar-slot reveal-scale" id="food-recommend-avatar" data-pet="pug" style="width:44px;height:44px;"></div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:600;color:var(--ink);" id="food-recommend-title">Recommended for Bella</div>
+                <div style="font-size:10.5px;color:var(--ink-soft);" id="food-recommend-sub">Based on her age &amp; breed</div>
+              </div>
+              <i class="fa-solid fa-chevron-right" style="color:var(--orange);"></i>
+            </div>
+          </div>
+          <div class="filter-grid filter-chips reveal reveal-d1" style="margin-top:8px;" data-filter="food">
+            <div class="filter-tile active" data-filter-val="dry"><i class="fa-solid fa-bowl-food"></i><span>Dry</span></div>
+            <div class="filter-tile" data-filter-val="wet"><i class="fa-solid fa-fish"></i><span>Wet</span></div>
+            <div class="filter-tile" data-filter-val="treats"><i class="fa-solid fa-bone"></i><span>Treats</span></div>
+            <div class="filter-tile" data-filter-val="supplements"><i class="fa-solid fa-pills"></i><span>Supps</span></div>
+          </div>
+          <div class="product-grid reveal reveal-d2" id="product-grid"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- MATING -->
+      <div class="screen" id="screen-mating">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <div style="text-align:center;"><div class="page-title">Find a Match</div><div class="page-title-sub" id="mating-pet-label">Swiping for Bella</div></div>
+            <button class="icon-btn"><i class="fa-solid fa-sliders"></i></button>
+          </div>
+          <div class="pet-filter-label reveal reveal-d1">Select pet</div>
+          <div class="chip-row pet-switch pet-filter reveal reveal-d1" style="margin-top:6px;" id="mating-pets" data-pet-screen="mating"></div>
+          <div class="swipe-card reveal-scale" id="match-card"></div>
+          <div class="swipe-hint reveal reveal-d1"><i class="fa-solid fa-hand-pointer"></i> Drag the card or use the buttons below</div>
+          <div class="swipe-actions reveal reveal-d2" id="swipe-actions">
+            <button class="action-circle" style="color:var(--gray);" onclick="swipe('pass',event)"><i class="fa-solid fa-xmark"></i></button>
+            <button class="action-circle" style="color:var(--blue);width:44px;height:44px;margin-top:4px;" onclick="swipe('super',event)"><i class="fa-solid fa-star"></i></button>
+            <button class="action-circle" style="color:var(--orange);" onclick="swipe('like',event)"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="section-label reveal">Recent matches</div>
+          <div class="chip-row reveal">
+            <div class="match-avatar" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:60px;"><div class="avatar-slot" data-pet="persian" style="width:46px;height:46px;"></div><span style="font-size:10px;color:var(--ink-soft);">Coco</span></div>
+            <div class="match-avatar" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:60px;"><div class="avatar-slot" data-pet="lab" style="width:46px;height:46px;"></div><span style="font-size:10px;color:var(--ink-soft);">Rocky</span></div>
+            <div class="match-avatar" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:60px;"><div class="avatar-slot" data-pet="golden" style="width:46px;height:46px;"></div><span style="font-size:10px;color:var(--ink-soft);">Max</span></div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- FASHION SHOWS / EVENTS -->
+      <div class="screen" id="screen-events">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Pet Events</span>
+            <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="pet-filter-label reveal reveal-d1">Select pet</div>
+          <div class="chip-row pet-switch pet-filter reveal reveal-d1" style="margin-top:6px;" id="events-pets" data-pet-screen="events"></div>
+          <div class="h-pad reveal" style="margin-top:6px;">
+            <div class="featured-banner">
+              <span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);color:var(--purple);font-size:9.5px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:3;">FEATURED</span>
+              <i class="fa-solid fa-star sparkle" style="top:18px;right:60px;font-size:11px;"></i>
+              <i class="fa-solid fa-star sparkle" style="top:40px;right:30px;font-size:8px;"></i>
+              <i class="fa-solid fa-star sparkle" style="top:60px;right:70px;font-size:7px;"></i>
+              <div class="avatar-slot" data-pet="pug" style="width:88px;height:88px;position:absolute;right:14px;bottom:10px;border:3px solid rgba(255,255,255,.6);"></div>
+              <div style="position:absolute;bottom:14px;left:16px;color:#fff;">
+                <div style="font-size:15px;font-weight:700;">Trivandrum Pet Fashion Week</div>
+                <div style="font-size:10.5px;opacity:.9;margin-top:2px;"><i class="fa-regular fa-clock"></i> Jun 28, 5:00 PM · Trivandrum Club</div>
+              </div>
+            </div>
+          </div>
+          <div class="filter-grid filter-chips reveal reveal-d1" style="margin-top:8px;" data-filter="events">
+            <div class="filter-tile active" data-filter-val="fashion"><i class="fa-solid fa-shirt"></i><span>Fashion</span></div>
+            <div class="filter-tile" data-filter-val="meetups"><i class="fa-solid fa-people-group"></i><span>Meetups</span></div>
+            <div class="filter-tile" data-filter-val="contests"><i class="fa-solid fa-trophy"></i><span>Contests</span></div>
+            <div class="filter-tile" data-filter-val="adoption"><i class="fa-solid fa-heart"></i><span>Adoption</span></div>
+          </div>
+          <div class="section-label reveal reveal-d2">Upcoming events</div>
+          <div class="h-pad list-stagger" id="event-list"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
+          <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
+          <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)"><i class="fa-solid fa-xmark"></i></button>
+  <div class="lightbox-card" onclick="event.stopPropagation()" id="lightbox-content"></div>
+</div>
+
+<script>
+let currentScreen = 'login';
+const ALL_SCREENS = ['login','signup','dashboard','explore','user','profile','vet','grooming','food','mating','events'];
+const MAIN_NAV = ['dashboard','explore','user'];
+
+function showScreen(name, skipTab){
+  if(name === currentScreen) return;
+  const prev = document.getElementById('screen-'+currentScreen);
+  const next = document.getElementById('screen-'+name);
+  if(!next) return;
+  if(prev){ prev.classList.add('slide-out'); prev.classList.remove('active'); resetReveals(prev); }
+  if(!skipTab){
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+    const tab = document.getElementById('tab-'+name);
+    if(tab) tab.classList.add('active');
+  }
+  setTimeout(()=>{
+    if(prev) prev.classList.remove('slide-out');
+    next.classList.add('active');
+    currentScreen = name;
+    syncBottomNav(name);
+    next.querySelector('.screen-scroll')?.scrollTo({top:0,behavior:'smooth'});
+    playScreenEntrance(name, next);
+  }, 180);
+}
+
+function resetReveals(screen){
+  screen.querySelectorAll('.reveal.visible,.reveal-scale.visible,.reveal-left.visible').forEach(el=>el.classList.remove('visible'));
+  screen.querySelectorAll('.list-stagger.visible').forEach(el=>el.classList.remove('visible'));
+}
+
+function playScreenEntrance(name, screen){
+  requestAnimationFrame(()=>{
+    screen.querySelectorAll('.reveal,.reveal-scale,.reveal-left').forEach(el=>el.classList.add('visible'));
+    screen.querySelectorAll('.list-stagger').forEach(el=>el.classList.add('visible'));
+    if(name === 'login') replayLoginAnimation();
+    if(name === 'signup'){
+      fillAvatarSlots();
+      const sheet = screen.querySelector('.login-sheet');
+      if(sheet){ sheet.style.animation='none'; void sheet.offsetWidth; sheet.style.animation=''; }
+      screen.querySelectorAll('.login-field,.login-sheet-handle,.signin-btn,.auth-footer,.login-welcome,.login-brand,.login-tagline,.login-scene').forEach(el=>{
+        el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+      });
+    }
+    if(name === 'profile') animateProfileEntrance();
+    if(name === 'grooming'){ animateGroomingEntrance(); document.getElementById('grooming-list')?.classList.add('visible'); }
+    if(name === 'mating') { renderMatch(); initDragSwipe(); }
+    if(name === 'food') animateProductGrid();
+    if(name === 'vet') document.getElementById('vet-list')?.classList.add('visible');
+    if(name === 'events') document.getElementById('event-list')?.classList.add('visible');
+    autoRevealScreen(screen);
+  });
+}
+
+function autoRevealScreen(screen){
+  const scroll = screen.querySelector('.screen-scroll');
+  if(!scroll) return;
+  let delay = 0;
+  scroll.querySelectorAll(':scope > *:not(.status-bar)').forEach(el=>{
+    if(el.classList.contains('reveal')||el.classList.contains('reveal-scale')||el.classList.contains('reveal-left')) return;
+    if(!el.classList.contains('bottom-nav') && !el.closest('.bottom-nav')){
+      const d = Math.min(Math.floor(delay/1)+1, 12);
+      el.classList.add('reveal', 'reveal-d'+d);
+      delay += 1;
+      requestAnimationFrame(()=> el.classList.add('visible'));
+    }
+  });
+}
+
+function animateProfileEntrance(){
+  document.querySelectorAll('#screen-profile .stat-pill .v').forEach((el,i)=>{
+    setTimeout(()=>{ el.classList.add('counting'); setTimeout(()=>el.classList.remove('counting'),400); }, 200+i*80);
+  });
+}
+
+function animateGroomingEntrance(){
+  updateGroomingTotal();
+  document.querySelectorAll('.bubble-shower .bubble').forEach((b,i)=>{
+    b.style.animationDelay = (i*0.3)+'s';
+  });
+}
+
+function animateProductGrid(){
+  document.querySelectorAll('#product-grid .product-card').forEach((c,i)=>{
+    c.style.animation = 'fadeUp .45s var(--ease-out) '+(i*0.06)+'s both';
+  });
+}
+
+function initAutoReveal(){
+  document.querySelectorAll('.screen').forEach(screen=>{
+    const id = screen.id.replace('screen-','');
+    if(id === 'login' || id === 'dashboard') return;
+    const scroll = screen.querySelector('.screen-scroll');
+    if(!scroll) return;
+    let i = 0;
+    scroll.querySelectorAll(':scope > .page-header,:scope > .section-label,:scope > .h-pad,:scope > .chip-row,:scope > .filter-grid,:scope > .vet-locate,:scope > .vet-dist-slider,:scope > .stat-row,:scope > .segmented,:scope > .profile-hero,:scope > .menu-list,:scope > .product-grid,:scope > .swipe-card,:scope > .swipe-actions,:scope > .swipe-hint,:scope > .hero-banner,:scope > .dash-header,:scope > .quick-needs,:scope > .services-panel,:scope > .pet-carousel').forEach(el=>{
+      if(!el.classList.contains('reveal')){
+        el.classList.add('reveal','reveal-d'+Math.min(++i,10));
+      }
+    });
+  });
+}
+
+function addRipple(e, btn){
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple-fx';
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = size+'px';
+  ripple.style.left = (e.clientX - rect.left - size/2)+'px';
+  ripple.style.top = (e.clientY - rect.top - size/2)+'px';
+  btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  btn.appendChild(ripple);
+  setTimeout(()=>ripple.remove(), 600);
+}
+function showProfileTab(name){
+  ['about','health','gallery'].forEach(n=>{
+    const panel = document.getElementById('profile-'+n);
+    const isActive = n === name;
+    document.getElementById('ptab-'+n).classList.toggle('active', isActive);
+    if(isActive){
+      panel.style.display = 'block';
+      panel.style.animation = 'none'; void panel.offsetWidth;
+      panel.style.animation = 'tabFadeIn .45s var(--ease-out) both';
+      panel.querySelectorAll('.card,.gallery-item,.vax-row').forEach((el,i)=>{
+        el.style.animation = 'tabFadeIn .4s var(--ease-out) '+(i*0.06)+'s both';
+      });
+    } else {
+      panel.style.display = 'none';
+    }
+  });
+  if(name === 'health'){ animateWeightChart(); animateRing(); }
+  if(name === 'gallery') renderGallery(true);
+}
+
+function animateRing(){
+  const ring = document.querySelector('#profile-health .ring');
+  if(!ring) return;
+  ring.style.animation = 'none'; void ring.offsetWidth;
+  ring.style.animation = 'ringGlow 2.5s ease-in-out infinite, ringPop .6s var(--ease-spring)';
+}
+
+function showToast(msg, type='default'){
+  const stack = document.getElementById('toast-stack');
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  const icons = {default:'fa-paw', success:'fa-circle-check', info:'fa-circle-info'};
+  toast.innerHTML = '<i class="fa-solid '+(icons[type]||icons.default)+'"></i><span>'+msg+'</span>';
+  stack.appendChild(toast);
+  setTimeout(()=>{ toast.style.animation='toastOut .3s ease forwards'; setTimeout(()=>toast.remove(),280); }, 2600);
+}
+
+function syncBottomNav(screen){
+  const navMap = {dashboard:0, explore:1, user:2, profile:2, vet:1, grooming:1, food:1, mating:1, events:1};
+  const idx = navMap[screen];
+  document.querySelectorAll('.bottom-nav[data-nav="main"]').forEach(nav=>{
+    nav.querySelectorAll('.nav-item').forEach((item,i)=>{
+      item.classList.toggle('active', idx === i);
+    });
+  });
+}
+
+function initBottomNav(){
+  document.querySelectorAll('.bottom-nav[data-nav="main"] .nav-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      const target = item.getAttribute('data-nav-target');
+      if(target) showScreen(target);
+    });
+  });
+  document.querySelectorAll('.bottom-nav:not([data-nav]) .nav-item').forEach((item,i)=>{
+    item.addEventListener('click', ()=>{
+      const targets = ['dashboard','explore','user'];
+      showScreen(targets[i], true);
+    });
+  });
+}
+
+function initQuickActions(){
+  document.querySelectorAll('.quick-action[data-go]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const target = el.getAttribute('data-go');
+      showScreen(target);
+      document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+      const tab = document.getElementById('tab-'+target);
+      if(tab) tab.classList.add('active');
+      showToast('Opening '+target.replace(/^\w/,c=>c.toUpperCase())+'…','info');
+    });
+  });
+}
+
+const LOGIN_ILLU = `<svg viewBox="0 0 220 190" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dogFur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B25A"/><stop offset="100%" stop-color="#C98A2E"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0775A"/><stop offset="100%" stop-color="#D85A3E"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <!-- ground shadow -->
+  <ellipse cx="115" cy="175" rx="75" ry="9" fill="rgba(44,42,38,.08)"/>
+  <!-- sparkles -->
+  <g class="scene-sparkle"><path d="M30 45 L32 50 L37 52 L32 54 L30 59 L28 54 L23 52 L28 50 Z" fill="#E8824A" opacity=".7"/></g>
+  <g class="scene-sparkle"><path d="M175 35 L176 38 L179 39 L176 40 L175 43 L174 40 L171 39 L174 38 Z" fill="#2FB6A0" opacity=".6"/></g>
+  <g class="scene-sparkle"><path d="M195 75 L196 77 L198 78 L196 79 L195 81 L194 79 L192 78 L194 77 Z" fill="#F0775A" opacity=".5"/></g>
+  <!-- person -->
+  <g class="scene-person" filter="url(#softShadow)">
+    <ellipse cx="62" cy="168" rx="14" ry="5" fill="rgba(0,0,0,.06)"/>
+    <rect x="48" y="138" width="11" height="28" rx="5" fill="#4A6FA5"/>
+    <rect x="63" y="138" width="11" height="28" rx="5" fill="#4A6FA5"/>
+    <rect x="42" y="98" width="32" height="44" rx="10" fill="url(#hoodie)"/>
+    <path d="M48 108 L68 108 L58 122 Z" fill="rgba(255,255,255,.25)"/>
+    <circle cx="58" cy="82" r="20" fill="#F4C4A0"/>
+    <path d="M42 74 Q58 58 74 74" fill="#5C4030"/>
+    <circle cx="52" cy="80" r="2" fill="#2C2A26"/>
+    <circle cx="64" cy="80" r="2" fill="#2C2A26"/>
+    <path d="M55 88 Q58 92 61 88" stroke="#C98A7A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <rect x="38" y="96" width="8" height="18" rx="4" fill="#F4C4A0" transform="rotate(-15 42 105)"/>
+    <rect x="70" y="96" width="8" height="18" rx="4" fill="#F4C4A0" transform="rotate(15 74 105)"/>
+  </g>
+  <!-- leash -->
+  <path class="scene-leash" d="M78 108 Q100 118 118 125" stroke="#E85D4A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <!-- dog -->
+  <g class="scene-dog-body" filter="url(#softShadow)">
+    <ellipse cx="145" cy="168" rx="32" ry="8" fill="rgba(0,0,0,.06)"/>
+    <ellipse cx="148" cy="138" rx="36" ry="28" fill="url(#dogFur)"/>
+    <ellipse cx="148" cy="128" rx="30" ry="22" fill="#F2C77A"/>
+    <path class="scene-dog-tail" d="M178 125 Q195 110 188 95 Q182 105 178 125" fill="#C98A2E"/>
+    <ellipse cx="178" cy="108" rx="8" ry="6" fill="#C98A2E" transform="rotate(-20 178 108)"/>
+    <circle cx="132" cy="118" r="4.5" fill="#2C2A26"/>
+    <circle cx="158" cy="118" r="4.5" fill="#2C2A26"/>
+    <circle cx="133.5" cy="116.5" r="1.5" fill="#fff"/>
+    <circle cx="159.5" cy="116.5" r="1.5" fill="#fff"/>
+    <ellipse cx="145" cy="132" rx="8" ry="5" fill="#3A332C"/>
+    <path d="M138 142 Q145 148 152 142" stroke="#C98A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M120 118 Q108 108 102 115 Q108 122 118 125 Z" fill="#C98A2E"/>
+    <path d="M176 118 Q188 108 194 115 Q188 122 178 125 Z" fill="#C98A2E"/>
+    <!-- flower in mouth -->
+    <circle cx="128" cy="138" r="5" fill="#FDD835" opacity=".9"/>
+    <circle cx="126" cy="136" r="2" fill="#FF8F00"/>
+  </g>
+</svg>`;
+
+function replayLoginAnimation(){
+  const login = document.getElementById('screen-login');
+  if(!login) return;
+  login.querySelectorAll('.login-field,.login-sheet-handle,.signin-btn,.divider-or,.social-row,.auth-footer,.login-brand-icon,.login-welcome,.login-brand,.login-tagline,.login-scene').forEach(el=>{
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+  const sheet = login.querySelector('.login-sheet');
+  if(sheet){ sheet.style.animation='none'; void sheet.offsetWidth; sheet.style.animation=''; }
+}
+
+const SERVICE_CARDS = [
+  {id:'services', title:'Services', sub:'Explore 4 Categories', icon:'fa-paw', bg:'var(--orange-light)', color:'var(--orange)', screen:'explore'},
+  {id:'vet', title:'Veterinary', sub:'Book Top Doctors', icon:'fa-stethoscope', bg:'var(--teal-light)', color:'var(--teal)', screen:'vet'},
+  {id:'grooming', title:'Grooming', sub:'12 Nearby Shops', icon:'fa-shower', bg:'var(--purple-light)', color:'var(--purple)', screen:'grooming'},
+  {id:'food', title:'Pet Food', sub:'8 Premium Brands', icon:'fa-apple-whole', bg:'var(--coral-light)', color:'var(--coral)', screen:'food'},
+  {id:'mating', title:'Mating', sub:'15 Active Matches', icon:'fa-heart', bg:'var(--amber-light)', color:'var(--amber)', screen:'mating'},
+  {id:'events', title:'Fashion Shows', sub:'Join Local Events', icon:'fa-trophy', bg:'var(--blue-light)', color:'var(--blue)', screen:'events'}
+];
+
+const QUICK_NEEDS = [
+  {label:'Food', icon:'fa-apple-whole', bg:'var(--coral-light)', color:'var(--coral)', screen:'food'},
+  {label:'Pharmacy', icon:'fa-pills', bg:'var(--teal-light)', color:'var(--teal)', screen:'vet'},
+  {label:'Grooming', icon:'fa-shower', bg:'var(--purple-light)', color:'var(--purple)', screen:'grooming'},
+  {label:'Needs', icon:'fa-bag-shopping', bg:'var(--amber-light)', color:'var(--amber)', screen:'explore', badge:'NEW'}
+];
+
+const MY_PETS = [
+  {id:'bella', name:'Bella', breed:'Pug', pet:'pug', status:'98% Healthy', statusBg:'var(--green-light)', statusColor:'var(--green)'},
+  {id:'luna', name:'Luna', breed:'Cat', pet:'tuxedo', status:'95% Happy', statusBg:'var(--coral-light)', statusColor:'var(--coral)'}
+];
+
+let activePetFilter = 'all';
+let activePetName = 'Bella';
+
+function matchesPetFilter(itemPets){
+  if(!itemPets || !itemPets.length) return true;
+  if(activePetFilter === 'all'){
+    const userPetIds = MY_PETS.map(p=>p.id);
+    return itemPets.some(id=>userPetIds.includes(id));
+  }
+  return itemPets.includes(activePetFilter);
+}
+
+function getActivePet(){
+  return MY_PETS.find(p=>p.id === activePetFilter) || MY_PETS[0];
+}
+
+function renderPetFilterRows(){
+  document.querySelectorAll('.pet-filter').forEach(row=>{
+    row.innerHTML = `
+      <div class="chip ${activePetFilter==='all'?'active':''}" data-pet-id="all"><i class="fa-solid fa-paw" style="font-size:11px;"></i>All Pets</div>
+      ${MY_PETS.map(p=>`
+        <div class="chip ${activePetFilter===p.id?'active':''}" data-pet-id="${p.id}" data-pet-name="${p.name}" data-pet-avatar="${p.pet}">
+          <div class="avatar-slot" data-pet="${p.pet}" style="width:18px;height:18px;"></div>${p.name}
+        </div>`).join('')}`;
+    fillAvatarSlots();
+  });
+}
+
+function applyPetFilter(screen){
+  if(screen === 'vet') applyVetFilters();
+  if(screen === 'grooming') renderGrooming();
+  if(screen === 'food'){ updateFoodRecommend(); renderProducts(); }
+  if(screen === 'mating'){ matchIdx = 0; updateMatingLabel(); renderMatch(); }
+  if(screen === 'events') renderEvents();
+}
+
+function applyAllPetFilters(){
+  applyVetFilters();
+  renderGrooming();
+  updateFoodRecommend();
+  renderProducts();
+  matchIdx = 0;
+  updateMatingLabel();
+  renderMatch();
+  renderEvents();
+}
+
+function updateFoodRecommend(){
+  const wrap = document.getElementById('food-recommend-wrap');
+  const avatar = document.getElementById('food-recommend-avatar');
+  const title = document.getElementById('food-recommend-title');
+  const sub = document.getElementById('food-recommend-sub');
+  if(!wrap || !title) return;
+  if(activePetFilter === 'all'){
+    wrap.style.display = '';
+    title.textContent = 'Recommended for your pets';
+    sub.textContent = 'Tailored picks for Bella & Luna';
+    if(avatar){ avatar.setAttribute('data-pet','pug'); fillAvatarSlots(); }
+    return;
+  }
+  const pet = getActivePet();
+  wrap.style.display = '';
+  title.textContent = 'Recommended for '+pet.name;
+  sub.textContent = pet.breed === 'Cat' ? 'Based on her age & breed' : 'Based on his age & breed';
+  if(avatar){ avatar.setAttribute('data-pet', pet.pet); fillAvatarSlots(); }
+}
+
+function updateMatingLabel(){
+  const label = document.getElementById('mating-pet-label');
+  if(!label) return;
+  label.textContent = activePetFilter === 'all' ? 'Swiping for all your pets' : 'Swiping for '+getActivePet().name;
+}
+
+function initPetFilters(){
+  renderPetFilterRows();
+  document.querySelectorAll('.pet-filter').forEach(row=>{
+    row.addEventListener('click', e=>{
+      const chip = e.target.closest('.chip');
+      if(!chip || !row.contains(chip)) return;
+      row.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      chip.style.animation='none'; void chip.offsetWidth; chip.style.animation='chipSelect .3s var(--ease-spring)';
+      activePetFilter = chip.getAttribute('data-pet-id');
+      activePetName = chip.getAttribute('data-pet-name') || 'All Pets';
+      document.querySelectorAll('.pet-filter').forEach(r=>{
+        r.querySelectorAll('.chip').forEach(c=>{
+          c.classList.toggle('active', c.getAttribute('data-pet-id') === activePetFilter);
+        });
+      });
+      applyAllPetFilters();
+      const toastName = activePetFilter === 'all' ? 'all your pets' : activePetName;
+      showToast('Showing results for '+toastName,'info');
+    });
+  });
+}
+
+function renderQuickNeeds(containerId){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = QUICK_NEEDS.map(q=>`
+    <div class="quick-need" onclick="openService('${q.screen}')">
+      <div class="qn-icon" style="background:${q.bg};color:${q.color};">
+        ${q.badge ? '<span class="new-badge">'+q.badge+'</span>' : ''}
+        <i class="fa-solid ${q.icon}"></i>
+      </div>
+      <span>${q.label}</span>
+    </div>`).join('');
+}
+
+function renderServiceGrid(containerId){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = SERVICE_CARDS.map((s,i)=>`
+    <div class="service-card-dash reveal reveal-d${Math.min(i+1,6)}" onclick="openService('${s.screen}')">
+      <i class="fa-solid fa-ellipsis-vertical sc-menu"></i>
+      <div class="sc-icon" style="background:${s.bg};color:${s.color};"><i class="fa-solid ${s.icon}"></i></div>
+      <div class="sc-title">${s.title}</div>
+      <div class="sc-sub">${s.sub}</div>
+    </div>`).join('');
+  if(currentScreen === 'dashboard' || currentScreen === 'explore')
+    requestAnimationFrame(()=>el.querySelectorAll('.reveal').forEach(r=>r.classList.add('visible')));
+}
+
+function renderPetCarousel(){
+  const el = document.getElementById('pet-carousel');
+  if(!el) return;
+  el.innerHTML = MY_PETS.map(p=>`
+    <div class="pet-card-dash" onclick="showScreen('profile'); document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active')); document.getElementById('tab-profile').classList.add('active');">
+      <div class="pet-av avatar-slot" data-pet="${p.pet}"></div>
+      <div class="name">${p.name}</div>
+      <div class="breed">${p.breed}</div>
+      <span class="status" style="background:${p.statusBg};color:${p.statusColor};">${p.status}</span>
+    </div>`).join('') + `
+    <div class="pet-card-dash add" onclick="showToast('Add pet flow coming soon','info')">
+      <div class="plus">+</div><span>Add New</span>
+    </div>`;
+  fillAvatarSlots();
+}
+
+function openService(screen){
+  showScreen(screen);
+  document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+  const tab = document.getElementById('tab-'+screen);
+  if(tab) tab.classList.add('active');
+  applyPetFilter(screen);
+}
+
+function doLogin(ev){
+  const email = document.getElementById('login-email').value.trim();
+  if(!email){ showToast('Please enter your email','default'); return; }
+  const btn = document.getElementById('signin-btn');
+  if(ev) addRipple(ev, btn);
+  btn.classList.add('loading');
+  showToast('Welcome back, Anu!','success');
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    showScreen('dashboard');
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-dashboard').classList.add('active');
+  }, 900);
+}
+
+function doSignup(ev){
+  const btn = ev?.currentTarget || document.querySelector('#screen-signup .signin-btn');
+  if(ev && btn) addRipple(ev, btn);
+  btn?.classList.add('loading');
+  showToast('Account created! Welcome to Zio','success');
+  setTimeout(()=>{
+    btn?.classList.remove('loading');
+    showScreen('dashboard', true);
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-dashboard')?.classList.add('active');
+  }, 900);
+}
+
+function doLogout(){
+  showToast('Logged out successfully','info');
+  setTimeout(()=>{
+    showScreen('login');
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-login').classList.add('active');
+    replayLoginAnimation();
+  }, 400);
+}
+
+function socialLogin(provider, ev){
+  showToast('Signing in with '+provider+'…','info');
+  if(ev?.currentTarget){
+    ev.currentTarget.style.transform='scale(.88)';
+    setTimeout(()=>{ ev.currentTarget.style.transform=''; }, 200);
+  }
+  setTimeout(()=>{
+    showScreen('dashboard');
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-dashboard').classList.add('active');
+  }, 600);
+}
+
+function initLoginInputs(){
+  const email = document.getElementById('login-email');
+  const icon = email?.closest('.login-field')?.querySelector('.field-icon i');
+  if(!email || !icon) return;
+  const update = ()=>{
+    const ok = email.value.includes('@');
+    icon.className = ok ? 'fa-solid fa-check' : 'fa-regular fa-envelope';
+    icon.parentElement.style.background = ok ? 'var(--green-light)' : 'var(--orange-light)';
+    icon.parentElement.style.color = ok ? 'var(--green)' : 'var(--orange)';
+  };
+  email.addEventListener('input', update);
+  update();
+}
+
+function togglePassword(inputId, btn){
+  const input = document.getElementById(inputId);
+  const icon = btn.querySelector('i');
+  if(input.type === 'password'){
+    input.type = 'text';
+    icon.classList.replace('fa-eye','fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash','fa-eye');
+  }
+}
+
+let darkMode = false;
+function toggleDarkMode(){
+  darkMode = !darkMode;
+  document.getElementById('phone-screen').classList.toggle('dark-mode', darkMode);
+  document.querySelectorAll('[onclick="toggleDarkMode()"] i').forEach(i=>{
+    i.className = darkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  });
+  showToast(darkMode ? 'Dark mode on' : 'Light mode on','info');
+}
+
+function initFilterChips(){
+  document.querySelectorAll('.filter-chips').forEach(row=>{
+    row.querySelectorAll('.filter-tile').forEach(tile=>{
+      tile.addEventListener('click', ()=>{
+        row.querySelectorAll('.filter-tile').forEach(c=>c.classList.remove('active'));
+        tile.classList.add('active');
+        tile.style.animation='none'; void tile.offsetWidth; tile.style.animation='chipSelect .3s var(--ease-spring)';
+        const kind = row.getAttribute('data-filter');
+        const val = tile.getAttribute('data-filter-val');
+        if(kind === 'food') applyFoodFilter(val);
+        if(kind === 'events') applyEventFilter(val);
+      });
+    });
+  });
+}
+
+function initLiveClock(){
+  function tick(){
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes().toString().padStart(2,'0');
+    const label = (h % 12 || 12)+':'+m;
+    document.querySelectorAll('.status-bar > span:first-child').forEach(el=>{ el.textContent = label; });
+  }
+  tick();
+  setInterval(tick, 15000);
+}
+
+function initSearch(){
+  const input = document.getElementById('vet-search');
+  const wrap = document.getElementById('vet-search-wrap');
+  if(!input || !wrap) return;
+  input.addEventListener('focus', ()=> wrap.classList.add('focused'));
+  input.addEventListener('blur', ()=> wrap.classList.remove('focused'));
+  input.addEventListener('input', applyVetFilters);
+}
+
+const VET_LOCATIONS = [
+  {id:'kowdiar', label:'Kowdiar, Trivandrum'},
+  {id:'kazhakootam', label:'Kazhakootam, Trivandrum'},
+  {id:'vattiyoorkavu', label:'Vattiyoorkavu, Trivandrum'},
+  {id:'palayam', label:'Palayam, Trivandrum'}
+];
+let vetLocationId = 'kowdiar';
+let vetMaxDistance = 0;
+const VET_DIST_MAX = 50;
+
+function getVetDistance(vet){
+  return vet.distances?.[vetLocationId] ?? 99;
+}
+
+function formatDistance(km){
+  return km < 10 ? km.toFixed(1)+' km' : Math.round(km)+' km';
+}
+
+function formatDistSliderLabel(km){
+  if(!km || km <= 0) return 'All distances';
+  if(km >= VET_DIST_MAX) return 'Within '+VET_DIST_MAX+' km';
+  return km % 1 === 0 ? 'Within '+km+' km' : 'Within '+km.toFixed(1)+' km';
+}
+
+function updateVetDistSliderUI(km){
+  const fill = document.getElementById('vet-dist-fill');
+  const valueEl = document.getElementById('vet-dist-value');
+  const pct = Math.min(100, (km / VET_DIST_MAX) * 100);
+  if(fill) fill.style.width = pct + '%';
+  if(valueEl) valueEl.textContent = formatDistSliderLabel(km);
+}
+
+function setVetMaxDistance(km){
+  vetMaxDistance = km > 0 ? Math.min(km, VET_DIST_MAX) : 0;
+  updateVetDistSliderUI(vetMaxDistance);
+  applyVetFilters();
+}
+
+function getLocationDisplay(id){
+  const loc = VET_LOCATIONS.find(l=>l.id===id);
+  if(!loc) return {city:'', sub:''};
+  const parts = loc.label.split(',').map(s=>s.trim());
+  if(parts.length >= 2) return {city:parts[0], sub:parts.slice(1).join(', ')};
+  return {city:parts[0], sub:'Trivandrum, Kerala'};
+}
+
+function syncHomeLocationUI(){
+  const {city, sub} = getLocationDisplay(vetLocationId);
+  const cityEl = document.getElementById('home-location-city');
+  const subEl = document.getElementById('home-location-sub');
+  if(cityEl) cityEl.textContent = city;
+  if(subEl) subEl.textContent = sub;
+  document.querySelectorAll('#home-loc-options .loc-option').forEach(o=>{
+    o.classList.toggle('active', o.getAttribute('data-loc-id')===vetLocationId);
+  });
+  const vetLocEl = document.getElementById('vet-current-location');
+  const loc = VET_LOCATIONS.find(l=>l.id===vetLocationId);
+  if(vetLocEl) vetLocEl.textContent = loc?.label || '';
+}
+
+function selectHomeLocation(id){
+  if(!VET_LOCATIONS.some(l=>l.id===id)) return;
+  vetLocationId = id;
+  syncHomeLocationUI();
+  closeHomeLocationMenu();
+  applyVetFilters();
+  const loc = VET_LOCATIONS.find(l=>l.id===vetLocationId);
+  showToast('Searching near '+(loc?.label || ''), 'info');
+}
+
+function filterHomeLocations(query){
+  const q = query.trim().toLowerCase();
+  const options = document.querySelectorAll('#home-loc-options .loc-option');
+  const empty = document.getElementById('home-loc-empty');
+  let visible = 0;
+  options.forEach(opt=>{
+    const text = (opt.getAttribute('data-loc-label') || opt.textContent || '').toLowerCase();
+    const match = !q || text.includes(q);
+    opt.classList.toggle('hidden', !match);
+    if(match) visible++;
+  });
+  if(empty) empty.classList.toggle('show', visible === 0);
+}
+
+function renderHomeLocationMenu(){
+  const menu = document.getElementById('home-loc-menu');
+  if(!menu) return;
+  menu.innerHTML = `
+    <div class="loc-search" id="home-loc-search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="home-loc-search" placeholder="Search area or city..." autocomplete="off" aria-label="Search location">
+    </div>
+    <div class="loc-options" id="home-loc-options">
+      ${VET_LOCATIONS.map(loc=>`
+        <button type="button" class="loc-option ${loc.id===vetLocationId?'active':''}" data-loc-id="${loc.id}" data-loc-label="${loc.label}">
+          <i class="fa-solid fa-location-dot"></i>${loc.label}
+        </button>`).join('')}
+    </div>
+    <div class="loc-empty" id="home-loc-empty">No areas found</div>`;
+}
+
+function openHomeLocationMenu(){
+  const wrap = document.getElementById('home-loc-wrap');
+  const search = document.getElementById('home-loc-search');
+  const searchWrap = document.getElementById('home-loc-search-wrap');
+  if(!wrap) return;
+  wrap.classList.add('open');
+  if(search){
+    search.value = '';
+    filterHomeLocations('');
+    requestAnimationFrame(()=>{
+      search.focus();
+      if(searchWrap) searchWrap.classList.add('focused');
+    });
+  }
+}
+
+function closeHomeLocationMenu(){
+  const wrap = document.getElementById('home-loc-wrap');
+  const search = document.getElementById('home-loc-search');
+  const searchWrap = document.getElementById('home-loc-search-wrap');
+  if(wrap) wrap.classList.remove('open');
+  if(search) search.value = '';
+  if(searchWrap) searchWrap.classList.remove('focused');
+  filterHomeLocations('');
+}
+
+function initAppLocation(){
+  const menu = document.getElementById('home-loc-menu');
+  const wrap = document.getElementById('home-loc-wrap');
+  const btn = document.getElementById('home-location-btn');
+  if(!menu || !wrap || !btn) return;
+
+  renderHomeLocationMenu();
+  syncHomeLocationUI();
+
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    if(wrap.classList.contains('open')) closeHomeLocationMenu();
+    else openHomeLocationMenu();
+  });
+
+  menu.addEventListener('click', e=>{
+    const opt = e.target.closest('.loc-option');
+    if(!opt || opt.classList.contains('hidden')) return;
+    e.stopPropagation();
+    selectHomeLocation(opt.getAttribute('data-loc-id'));
+  });
+
+  menu.addEventListener('input', e=>{
+    if(e.target.id === 'home-loc-search') filterHomeLocations(e.target.value);
+  });
+
+  menu.addEventListener('focusin', e=>{
+    if(e.target.id === 'home-loc-search') document.getElementById('home-loc-search-wrap')?.classList.add('focused');
+  });
+
+  menu.addEventListener('focusout', e=>{
+    if(e.target.id === 'home-loc-search') document.getElementById('home-loc-search-wrap')?.classList.remove('focused');
+  });
+
+  menu.addEventListener('keydown', e=>{
+    if(e.target.id !== 'home-loc-search') return;
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      const first = [...document.querySelectorAll('#home-loc-options .loc-option:not(.hidden)')][0];
+      if(first) selectHomeLocation(first.getAttribute('data-loc-id'));
+    }else if(e.key === 'Escape'){
+      e.preventDefault();
+      closeHomeLocationMenu();
+    }
+  });
+
+  document.addEventListener('click', e=>{
+    if(!wrap.contains(e.target)) closeHomeLocationMenu();
+  });
+}
+
+function initVetDistanceFilter(){
+  const range = document.getElementById('vet-dist-range');
+  if(!range || range.dataset.bound) return;
+  range.dataset.bound = '1';
+  syncHomeLocationUI();
+  updateVetDistSliderUI(vetMaxDistance);
+  range.addEventListener('input', ()=>{
+    setVetMaxDistance(parseFloat(range.value) || 0);
+  });
+}
+
+function updateVetListLabel(count){
+  const meta = document.getElementById('vet-result-meta');
+  const loc = VET_LOCATIONS.find(l=>l.id===vetLocationId);
+  if(!meta) return;
+  const parts = [loc?.label.split(',')[0] || ''];
+  if(vetMaxDistance > 0) parts.push('within '+ (vetMaxDistance % 1 === 0 ? vetMaxDistance : vetMaxDistance.toFixed(1)) +' km');
+  else parts.push('all distances');
+  if(count != null) parts.push(count+' found');
+  meta.textContent = '· '+parts.join(' · ');
+}
+
+function animateWeightChart(){
+  document.querySelectorAll('.weight-chart .bar').forEach((bar,i)=>{
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = 'barGrow .55s ease '+(i*0.07)+'s forwards';
+  });
+}
+
+const PET_SVG = {
+  pug: '<svg viewBox="0 0 96 96" width="100%" height="100%"><circle cx="48" cy="48" r="48" fill="#FDEEDB"/><path d="M20 30 Q8 46 22 64 Q30 60 28 42 Z" fill="#C98F5C"/><path d="M76 30 Q88 46 74 64 Q66 60 68 42 Z" fill="#C98F5C"/><ellipse cx="48" cy="56" rx="32" ry="28" fill="#E3B583"/><path d="M36 38 Q48 32 60 38" stroke="#C98F5C" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="68" rx="15" ry="11" fill="#2C2A26"/><ellipse cx="48" cy="63" rx="13" ry="8" fill="#3A372F"/><circle cx="36" cy="50" r="4.5" fill="#2C2A26"/><circle cx="60" cy="50" r="4.5" fill="#2C2A26"/><circle cx="37.5" cy="48.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="48.5" r="1.3" fill="#fff"/><ellipse cx="48" cy="61" rx="4" ry="2.6" fill="#181714"/></svg>',
+  golden: '<svg viewBox="0 0 96 96" width="100%" height="100%"><circle cx="48" cy="48" r="48" fill="#FAF0DC"/><path d="M14 34 Q4 54 18 70 Q28 66 26 44 Z" fill="#C98A2E"/><path d="M82 34 Q92 54 78 70 Q68 66 70 44 Z" fill="#C98A2E"/><ellipse cx="48" cy="54" rx="30" ry="26" fill="#E8B25A"/><ellipse cx="48" cy="68" rx="16" ry="13" fill="#F2C77A"/><circle cx="37" cy="46" r="4.2" fill="#2C2A26"/><circle cx="59" cy="46" r="4.2" fill="#2C2A26"/><circle cx="38.3" cy="44.6" r="1.2" fill="#fff"/><circle cx="60.3" cy="44.6" r="1.2" fill="#fff"/><ellipse cx="48" cy="64" rx="5" ry="3.4" fill="#2C2A26"/><path d="M36 72 Q48 80 60 72" stroke="#C98A2E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M44 74 Q48 86 52 74 Z" fill="#F2A0A0"/></svg>',
+  persian: '<svg viewBox="0 0 96 96" width="100%" height="100%"><circle cx="48" cy="48" r="48" fill="#EEE8FB"/><path d="M24 28 L34 50 L14 46 Z" fill="#D9D2C4"/><path d="M72 28 L62 50 L82 46 Z" fill="#D9D2C4"/><path d="M25 32 L31 47 L18 44 Z" fill="#F0B8C8"/><path d="M71 32 L65 47 L78 44 Z" fill="#F0B8C8"/><circle cx="48" cy="56" r="30" fill="#D9D2C4"/><circle cx="26" cy="66" r="7" fill="#D9D2C4"/><circle cx="70" cy="66" r="7" fill="#D9D2C4"/><line x1="14" y1="58" x2="30" y2="56" stroke="#B7AE9C" stroke-width="1.4"/><line x1="14" y1="64" x2="30" y2="62" stroke="#B7AE9C" stroke-width="1.4"/><line x1="82" y1="58" x2="66" y2="56" stroke="#B7AE9C" stroke-width="1.4"/><line x1="82" y1="64" x2="66" y2="62" stroke="#B7AE9C" stroke-width="1.4"/><ellipse cx="38" cy="52" rx="5" ry="6.4" fill="#B98A3C" transform="rotate(-8 38 52)"/><ellipse cx="58" cy="52" rx="5" ry="6.4" fill="#B98A3C" transform="rotate(8 58 52)"/><circle cx="38" cy="53" r="2.2" fill="#1c1c1c"/><circle cx="58" cy="53" r="2.2" fill="#1c1c1c"/><path d="M45 64 L51 64 L48 69 Z" fill="#E8849A"/></svg>',
+  lab: '<svg viewBox="0 0 96 96" width="100%" height="100%"><circle cx="48" cy="48" r="48" fill="#DFF4EF"/><path d="M18 32 Q6 52 20 68 Q30 64 28 42 Z" fill="#241F1A"/><path d="M78 32 Q90 52 76 68 Q66 64 68 42 Z" fill="#241F1A"/><ellipse cx="48" cy="56" rx="30" ry="26" fill="#3A332C"/><ellipse cx="48" cy="68" rx="14" ry="11" fill="#4A4138"/><circle cx="37" cy="48" r="4.6" fill="#fff"/><circle cx="59" cy="48" r="4.6" fill="#fff"/><circle cx="37" cy="48" r="2.4" fill="#181714"/><circle cx="59" cy="48" r="2.4" fill="#181714"/><ellipse cx="48" cy="64" rx="4.6" ry="3" fill="#181714"/><path d="M38 72 Q48 78 58 72" stroke="#7A6E5E" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  tuxedo: '<svg viewBox="0 0 96 96" width="100%" height="100%"><circle cx="48" cy="48" r="48" fill="#E7F1FC"/><path d="M22 30 L34 50 L16 48 Z" fill="#211E1B"/><path d="M74 30 L62 50 L82 48 Z" fill="#211E1B"/><circle cx="48" cy="56" r="29" fill="#FAF7F2"/><path d="M22 50 Q22 78 48 80 Q40 60 30 40 Z" fill="#211E1B"/><circle cx="38" cy="52" r="3.6" fill="#4CAF7D"/><circle cx="60" cy="52" r="3.6" fill="#4CAF7D"/><circle cx="38" cy="52" r="1.6" fill="#16201a"/><circle cx="60" cy="52" r="1.6" fill="#16201a"/><path d="M45 62 L51 62 L48 67 Z" fill="#E8849A"/><line x1="14" y1="60" x2="30" y2="58" stroke="#cfc9bd" stroke-width="1.3"/><line x1="82" y1="60" x2="66" y2="58" stroke="#cfc9bd" stroke-width="1.3"/></svg>'
+};
+function fillAvatarSlots(){
+  document.querySelectorAll('.avatar-slot').forEach(el=>{
+    const kind = el.getAttribute('data-pet');
+    if(PET_SVG[kind]) el.innerHTML = PET_SVG[kind];
+  });
+}
+
+const PRODUCT_SVG = {
+  bag: '<svg viewBox="0 0 64 64" width="58%" height="58%"><path d="M14 22 L50 22 L45 58 L19 58 Z" fill="currentColor"/><path d="M10 22 Q32 8 54 22 L50 28 L14 28 Z" fill="currentColor" opacity="0.55"/><rect x="22" y="34" width="20" height="14" rx="3" fill="#fff" opacity="0.9"/></svg>',
+  can: '<svg viewBox="0 0 64 64" width="58%" height="58%"><rect x="16" y="20" width="32" height="34" rx="4" fill="currentColor"/><ellipse cx="32" cy="20" rx="16" ry="5" fill="currentColor" opacity="0.55"/><rect x="16" y="32" width="32" height="10" fill="#fff" opacity="0.85"/></svg>',
+  fish: '<svg viewBox="0 0 64 64" width="58%" height="58%"><path d="M14 32 Q24 16 46 22 Q56 26 56 32 Q56 38 46 42 Q24 48 14 32 Z" fill="currentColor"/><path d="M14 32 L4 24 L4 40 Z" fill="currentColor" opacity="0.55"/><circle cx="42" cy="28" r="2.6" fill="#fff"/></svg>',
+  bone: '<svg viewBox="0 0 64 64" width="58%" height="58%"><rect x="16" y="28" width="32" height="8" rx="4" fill="currentColor"/><circle cx="16" cy="26" r="6" fill="currentColor"/><circle cx="16" cy="38" r="6" fill="currentColor"/><circle cx="48" cy="26" r="6" fill="currentColor"/><circle cx="48" cy="38" r="6" fill="currentColor"/></svg>',
+  bowl: '<svg viewBox="0 0 64 64" width="58%" height="58%"><path d="M10 38 Q10 54 32 54 Q54 54 54 38 Z" fill="currentColor" opacity="0.55"/><ellipse cx="32" cy="38" rx="22" ry="9" fill="currentColor"/><ellipse cx="32" cy="36" rx="13" ry="5" fill="#fff" opacity="0.85"/></svg>'
+};
+
+function starsHTML(rating){
+  const full = Math.round(rating);
+  let html = '';
+  for(let i=0;i<5;i++){
+    html += '<i class="fa-solid fa-star" style="font-size:8.5px;color:'+(i<full?'var(--amber)':'var(--line)')+';margin-right:1px;"></i>';
+  }
+  html += '<span style="margin-left:4px;color:var(--ink-soft);font-weight:500;">'+rating+'</span>';
+  return html;
+}
+
+function toggleFav(btn, ev){
+  ev.stopPropagation();
+  btn.classList.toggle('active');
+  const icon = btn.querySelector('i');
+  if(btn.classList.contains('active')){ icon.classList.remove('fa-regular'); icon.classList.add('fa-solid'); }
+  else { icon.classList.remove('fa-solid'); icon.classList.add('fa-regular'); }
+  icon.style.animation = 'none';
+  void icon.offsetWidth;
+  icon.style.animation = 'pop .35s ease';
+}
+
+function burst(x, y, color, iconClass){
+  for(let i=0;i<8;i++){
+    const span = document.createElement('span');
+    span.className = 'burst-particle';
+    span.innerHTML = '<i class="'+iconClass+'"></i>';
+    span.style.left = x+'px';
+    span.style.top = y+'px';
+    span.style.color = color;
+    const angle = (Math.PI*2*i)/8;
+    const dist = 36 + Math.random()*20;
+    span.style.setProperty('--tx', Math.cos(angle)*dist+'px');
+    span.style.setProperty('--ty', Math.sin(angle)*dist+'px');
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(), 720);
+  }
+}
+
+const vets = [
+  {name:'Dr. Meera Nair', spec:'Small Animal Specialist', clinic:'Sunrise Pet Clinic', area:'Palayam', rating:4.9, reviews:120, time:'Today, 4:30 PM', icon:'fa-user-doctor', color:'blue', tags:['nearby','top','today'], pets:['bella','luna'], distances:{kowdiar:1.2, kazhakootam:5.1, vattiyoorkavu:2.4, palayam:2.8}},
+  {name:'Dr. Arjun Pillai', spec:'Dermatology & Skin Care', clinic:'Trivandrum Vet Hospital', area:'Kowdiar', rating:4.8, reviews:98, time:'Tomorrow, 10:00 AM', icon:'fa-stethoscope', color:'teal', tags:['top'], pets:['bella','luna'], distances:{kowdiar:0.8, kazhakootam:6.2, vattiyoorkavu:3.1, palayam:3.5}},
+  {name:'Dr. Kavya Menon', spec:'Orthopedic Surgeon', clinic:'PetCare Plus', area:'Vattiyoorkavu', rating:4.7, reviews:76, time:'Today, 6:00 PM', icon:'fa-user-doctor', color:'purple', tags:['today'], pets:['bella'], distances:{kowdiar:3.4, kazhakootam:2.9, vattiyoorkavu:0.9, palayam:4.2}},
+  {name:'Dr. Rahul Thomas', spec:'Emergency & Critical Care', clinic:'City Pet Emergency', area:'Kowdiar', rating:4.6, reviews:54, time:'Today, 8:00 PM', icon:'fa-truck-medical', color:'coral', tags:['nearby','today'], pets:['bella','luna'], distances:{kowdiar:1.6, kazhakootam:5.8, vattiyoorkavu:2.9, palayam:3.0}},
+  {name:'Dr. Anjali Suresh', spec:'Feline Specialist', clinic:'Happy Paws Clinic', area:'Kazhakootam', rating:4.8, reviews:63, time:'Tomorrow, 11:30 AM', icon:'fa-cat', color:'amber', tags:['top'], pets:['luna'], distances:{kowdiar:4.8, kazhakootam:1.1, vattiyoorkavu:3.6, palayam:5.4}},
+  {name:'Dr. Vinod Kumar', spec:'General Practice', clinic:'Attingal Pet Care', area:'Attingal', rating:4.5, reviews:41, time:'Tomorrow, 9:00 AM', icon:'fa-user-doctor', color:'green', tags:[], pets:['bella','luna'], distances:{kowdiar:12.4, kazhakootam:14.2, vattiyoorkavu:11.8, palayam:13.1}},
+  {name:'Dr. Sreeja Nair', spec:'Dental & Oral Care', clinic:'Coastal Vet Centre', area:'Varkala', rating:4.6, reviews:37, time:'Today, 3:00 PM', icon:'fa-tooth', color:'blue', tags:[], pets:['bella'], distances:{kowdiar:28.5, kazhakootam:26.3, vattiyoorkavu:29.1, palayam:27.4}},
+  {name:'Dr. Manu Raj', spec:'Large Animal Specialist', clinic:'Neyyattinkara Vet Hub', area:'Neyyattinkara', rating:4.4, reviews:29, time:'Tomorrow, 2:00 PM', icon:'fa-cow', color:'teal', tags:[], pets:['bella','luna'], distances:{kowdiar:18.6, kazhakootam:20.4, vattiyoorkavu:19.2, palayam:17.9}},
+  {name:'Dr. Priya Das', spec:'Exotic Pet Care', clinic:'South Kerala Animal Hospital', area:'Parassala', rating:4.7, reviews:22, time:'Today, 5:30 PM', icon:'fa-dove', color:'purple', tags:[], pets:['luna'], distances:{kowdiar:42.3, kazhakootam:44.8, vattiyoorkavu:41.5, palayam:43.6}}
+];
+function applyVetFilters(){
+  const q = (document.getElementById('vet-search')?.value || '').toLowerCase().trim();
+  renderVets(q);
+}
+function renderVets(query=''){
+  let filtered = vets.filter(v=>{
+    const matchQ = !query || v.name.toLowerCase().includes(query) || v.clinic.toLowerCase().includes(query) || v.spec.toLowerCase().includes(query) || v.area.toLowerCase().includes(query);
+    const matchDist = !vetMaxDistance || getVetDistance(v) <= vetMaxDistance;
+    return matchQ && matchDist && matchesPetFilter(v.pets);
+  });
+  filtered = filtered.slice().sort((a,b)=>getVetDistance(a)-getVetDistance(b));
+  const list = document.getElementById('vet-list');
+  updateVetListLabel(filtered.length);
+  if(!filtered.length){
+    const distMsg = vetMaxDistance ? ' within '+vetMaxDistance+' km' : '';
+    list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-location-dot"></i><div>No vets found'+distMsg+' near you</div></div>';
+    return;
+  }
+  list.innerHTML = filtered.map((v,i)=>{
+    const dist = formatDistance(getVetDistance(v));
+    return `
+    <div class="card doctor-card anim-item" style="margin-bottom:12px;">
+      <button class="fav-btn" onclick="toggleFav(this, event)"><i class="fa-regular fa-heart"></i></button>
+      <div class="doctor-avatar" style="background:var(--${v.color}-light);color:var(--${v.color});"><i class="fa-solid ${v.icon}"></i></div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:600;font-size:13.5px;color:var(--ink);padding-right:24px;">${v.name}</div>
+        <div style="font-size:11px;color:var(--gray);margin-top:1px;">${v.spec}</div>
+        <div style="display:flex;align-items:center;gap:5px;margin-top:6px;font-size:10.5px;color:var(--ink-soft);"><i class="fa-solid fa-location-dot" style="color:var(--orange);font-size:9px;"></i>${v.clinic} · ${v.area}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <div style="display:flex;align-items:center;font-size:11px;">${starsHTML(v.rating)}<span style="color:var(--gray);font-weight:400;margin-left:3px;">(${v.reviews})</span></div>
+          <span style="font-size:10px;font-weight:600;color:var(--teal);"><i class="fa-solid fa-route" style="font-size:8px;margin-right:3px;"></i>${dist}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+          <div style="font-size:10px;color:var(--green);font-weight:600;"><span class="pulse-dot" style="margin-right:4px;"></span>${v.time}</div>
+          <button class="btn-pill-sm" onclick="bookVet('${v.name}')">Book</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  list.classList.add('visible');
+}
+function bookVet(name){ showToast('Booking with '+name+'…','success'); }
+
+const groomingServices = [
+  {id:1,name:'Bath & Shampoo',price:350,icon:'fa-shower',color:'teal',checked:true,pets:['bella','luna']},
+  {id:2,name:'Haircut & Styling',price:500,icon:'fa-scissors',color:'purple',checked:false,pets:['bella']},
+  {id:3,name:'Nail Trimming',price:150,icon:'fa-paw',color:'coral',checked:true,pets:['bella','luna']},
+  {id:4,name:'Ear Cleaning',price:100,icon:'fa-ear-listen',color:'amber',checked:false,pets:['bella','luna']},
+  {id:5,name:'Cat Spa Package',price:420,icon:'fa-spa',color:'blue',checked:false,pets:['luna']}
+];
+function renderGrooming(){
+  const visible = groomingServices.filter(s=>matchesPetFilter(s.pets));
+  document.getElementById('grooming-list').innerHTML = visible.length ? visible.map((s,i)=>`
+    <div class="service-row anim-item">
+      <div class="icon-tile" style="background:var(--${s.color}-light);color:var(--${s.color});width:40px;height:40px;border-radius:13px;font-size:15px;"><i class="fa-solid ${s.icon}"></i></div>
+      <div style="flex:1;"><div style="font-size:12.5px;font-weight:600;color:var(--ink);">${s.name}</div><div style="font-size:11px;color:var(--gray);">₹${s.price}</div></div>
+      <div class="checkbox ${s.checked?'checked':''}" onclick="toggleService(${s.id})">${s.checked?'<i class="fa-solid fa-check"></i>':''}</div>
+    </div>`).join('') : '<div class="empty-state" style="padding:16px 0;"><i class="fa-solid fa-paw"></i><div>No grooming services for this pet</div></div>';
+  updateGroomingTotal();
+  document.getElementById('grooming-list')?.classList.add('visible');
+}
+function toggleService(id){ const s=groomingServices.find(x=>x.id===id); s.checked=!s.checked; renderGrooming(); }
+function updateGroomingTotal(){
+  const total = groomingServices.filter(s=>s.checked && matchesPetFilter(s.pets)).reduce((a,b)=>a+b.price,0);
+  const el = document.getElementById('grooming-total');
+  if(!el) return;
+  el.textContent = '₹'+total;
+  el.classList.remove('price-bump'); void el.offsetWidth; el.classList.add('price-bump');
+}
+
+const dates = [{d:'Mon',n:22},{d:'Tue',n:23},{d:'Wed',n:24},{d:'Thu',n:25},{d:'Fri',n:26}];
+let activeDateIdx = 1;
+function renderDates(){
+  document.getElementById('date-row').innerHTML = dates.map((d,i)=>`<div class="date-chip ${i===activeDateIdx?'active':''}" onclick="selectDate(${i})"><div class="d">${d.d}</div><div class="n">${d.n}</div></div>`).join('');
+}
+function selectDate(i){ activeDateIdx=i; renderDates(); showToast(dates[i].d+' '+dates[i].n+' selected','info'); }
+
+const times = ['9:00 AM','10:30 AM','12:00 PM','2:00 PM','4:00 PM','5:30 PM'];
+let activeTimeIdx = 1;
+function renderTimes(){
+  document.getElementById('time-row').innerHTML = times.map((t,i)=>`<div class="time-chip ${i===activeTimeIdx?'active':''}" onclick="selectTime(${i})">${t}</div>`).join('');
+}
+function selectTime(i){ activeTimeIdx=i; renderTimes(); showToast(times[i]+' selected','info'); }
+
+function closeBookingSheet(){ document.getElementById('grooming-confirm').classList.remove('open'); }
+function confirmGroomingBooking(){
+  const selected = groomingServices.filter(s=>s.checked && matchesPetFilter(s.pets));
+  if(!selected.length){ showToast('Select at least one service','default'); return; }
+  const total = selected.reduce((a,b)=>a+b.price,0);
+  const date = dates[activeDateIdx];
+  const petLabel = activePetFilter === 'all' ? 'All pets' : activePetName;
+  document.getElementById('booking-summary').textContent =
+    petLabel+' · '+date.d+' '+date.n+' at '+times[activeTimeIdx]+' · ₹'+total;
+  const sheet = document.getElementById('grooming-confirm');
+  const icon = sheet.querySelector('.check-icon');
+  if(icon){ icon.style.animation='none'; void icon.offsetWidth; icon.style.animation='successPop .5s var(--ease-spring)'; }
+  sheet.classList.add('open');
+  showToast('Grooming appointment confirmed!','success');
+}
+document.getElementById('grooming-book-btn')?.addEventListener('click', confirmGroomingBooking);
+
+const products = [
+  {name:'Royal Canin Pug Adult',size:'3 kg',price:1499,rating:4.8,icon:'bag',color:'amber',cat:'dry',pets:['bella']},
+  {name:'Pedigree Adult Dry Food',size:'1 kg',price:399,rating:4.5,icon:'bag',color:'teal',cat:'dry',pets:['bella']},
+  {name:'Whiskas Tuna Wet Food',size:'400 g',price:220,rating:4.6,icon:'fish',color:'blue',cat:'wet',pets:['luna']},
+  {name:'Drools Puppy Starter',size:'1.2 kg',price:349,rating:4.4,icon:'bag',color:'coral',cat:'dry',pets:['bella']},
+  {name:'Himalaya Dental Treats',size:'200 g',price:180,rating:4.7,icon:'bone',color:'purple',cat:'treats',pets:['bella','luna']},
+  {name:'Farmina Grain Free',size:'2.5 kg',price:2199,rating:4.9,icon:'bowl',color:'green',cat:'supplements',pets:['bella','luna']},
+  {name:'Sheba Cat Wet Food',size:'85 g x 12',price:540,rating:4.7,icon:'fish',color:'coral',cat:'wet',pets:['luna']}
+];
+let foodFilter = 'dry';
+function applyFoodFilter(cat){
+  foodFilter = cat;
+  renderProducts();
+}
+function renderProducts(){
+  const filtered = products.filter(p=>p.cat === foodFilter && matchesPetFilter(p.pets));
+  const grid = document.getElementById('product-grid');
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-bowl-food"></i><div>No products for this pet</div></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((p,i)=>`
+    <div class="product-card" style="animation:toastIn .35s ease ${i*0.04}s both;">
+      <button class="fav-btn" style="width:24px;height:24px;font-size:11px;" onclick="toggleFav(this, event)"><i class="fa-regular fa-heart"></i></button>
+      <div class="product-thumb" style="background:var(--${p.color}-light);color:var(--${p.color});">${PRODUCT_SVG[p.icon]}</div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.3;">${p.name}</div>
+      <div style="font-size:10px;color:var(--gray);margin:2px 0 6px;">${p.size}</div>
+      <div style="display:flex;align-items:center;font-size:10px;margin-bottom:6px;">${starsHTML(p.rating)}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:12.5px;font-weight:700;color:var(--ink);">₹${p.price}</span>
+        <button class="add-btn" onclick="addToCart(event, '${p.name}')"><i class="fa-solid fa-plus"></i></button>
+      </div>
+    </div>`).join('');
+}
+let cartCount = 0;
+function addToCart(ev, name){
+  cartCount++;
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = cartCount;
+  badge.style.display = 'flex';
+  badge.classList.add('show');
+  badge.style.animation = 'cartPop .4s var(--ease-spring)';
+  showToast((name || 'Item')+' added to cart','success');
+  const btn = ev.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const plus = document.createElement('span');
+  plus.className = 'float-plus';
+  plus.textContent = '+1';
+  plus.style.left = (rect.left+4)+'px';
+  plus.style.top = rect.top+'px';
+  document.body.appendChild(plus);
+  setTimeout(()=>plus.remove(), 720);
+  const icon = btn.querySelector('i');
+  icon.className = 'fa-solid fa-check';
+  btn.classList.add('added');
+  setTimeout(()=>{ icon.className = 'fa-solid fa-plus'; btn.classList.remove('added'); }, 500);
+}
+
+const matches = [
+  {name:'Max', pet:'golden', color:'amber', breed:'Golden Retriever',age:'3 yrs',distance:'2.3 km',bio:'Loves playing fetch. Fully vaccinated and looking for a playful companion.',tags:['Vaccinated','Pure Breed','Same Size'], forPet:'bella'},
+  {name:'Coco', pet:'persian', color:'purple', breed:'Persian Cat',age:'2 yrs',distance:'1.8 km',bio:'Gentle and calm. Enjoys quiet afternoons and slow blinks.',tags:['Vaccinated','Indoor Only'], forPet:'luna'},
+  {name:'Rocky', pet:'lab', color:'teal', breed:'Labrador',age:'4 yrs',distance:'4.1 km',bio:'High energy and friendly with everyone he meets at the park.',tags:['Vaccinated','Pure Breed'], forPet:'bella'}
+];
+let matchIdx = 0;
+function getVisibleMatches(){
+  if(activePetFilter === 'all') return matches;
+  return matches.filter(m=>m.forPet === activePetFilter);
+}
+function renderMatch(){
+  const pool = getVisibleMatches();
+  const container = document.getElementById('match-card');
+  container.style.transform = 'none';
+  container.style.opacity = '1';
+  if(matchIdx >= pool.length){
+    document.getElementById('swipe-actions').style.display = 'none';
+    document.querySelector('.swipe-hint')?.style && (document.querySelector('.swipe-hint').style.display = 'none');
+    container.innerHTML = `<div style="height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gray);">
+      <i class="fa-solid fa-paw" style="font-size:34px;"></i>
+      <div style="font-size:13px;font-weight:600;color:var(--ink);">No more matches nearby</div>
+      <div style="font-size:11px;text-align:center;padding:0 30px;">Check back soon for new pets in your area</div>
+    </div>`;
+    return;
+  }
+  const m = pool[matchIdx];
+  container.classList.remove('visible');
+  container.innerHTML = `
+    <div class="swipe-photo" style="background:linear-gradient(160deg,var(--${m.color}-light),var(--${m.color}));">
+      <div class="scrim"></div>
+      <div class="swipe-portrait">${PET_SVG[m.pet]}</div>
+      <div style="position:absolute;top:14px;right:14px;background:rgba(0,0,0,.35);color:#fff;font-size:10px;padding:5px 10px;border-radius:999px;z-index:2;"><i class="fa-solid fa-location-dot"></i> ${m.distance}</div>
+      <div style="position:relative;color:#fff;z-index:2;">
+        <div style="font-size:18px;font-weight:700;">${m.name}, ${m.age}</div>
+        <div style="font-size:11.5px;opacity:.9;">${m.breed}</div>
+      </div>
+    </div>
+    <div style="padding:14px 16px 16px;">
+      <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px;">${m.bio}</div>
+      <div>${m.tags.map(t=>`<span class="trait-chip">${t}</span>`).join('')}</div>
+    </div>`;
+  document.getElementById('swipe-actions').style.display = 'flex';
+  requestAnimationFrame(()=> container.classList.add('visible'));
+  initDragSwipe();
+}
+function swipe(action, ev){
+  const pool = getVisibleMatches();
+  const container = document.getElementById('match-card');
+  if(matchIdx >= pool.length) return;
+  const btn = ev?.currentTarget;
+  if(btn){ btn.classList.add('like-pulse'); setTimeout(()=>btn.classList.remove('like-pulse'), 400); }
+  if(action==='pass'){
+    container.style.transform = 'translateX(-420px) rotate(-12deg)';
+  } else {
+    container.style.transform = 'translateX(420px) rotate(12deg)';
+    const rect = ev?.currentTarget?.getBoundingClientRect?.();
+    if(rect){
+      const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+      if(action==='like'){ burst(cx, cy, 'var(--orange)', 'fa-solid fa-heart'); showToast('You liked '+pool[matchIdx].name+'!','success'); }
+      else { burst(cx, cy, 'var(--blue)', 'fa-solid fa-star'); showToast('Super like sent to '+pool[matchIdx].name+'!','info'); }
+    }
+  }
+  if(action==='pass') showToast('Skipped '+pool[matchIdx].name,'default');
+  container.style.opacity = '0';
+  setTimeout(()=>{ matchIdx++; renderMatch(); initDragSwipe(); }, 360);
+}
+
+function initDragSwipe(){
+  const card = document.getElementById('match-card');
+  const pool = getVisibleMatches();
+  if(!card || matchIdx >= pool.length) return;
+  let startX = 0, currentX = 0, dragging = false;
+  const onStart = (x)=>{ dragging=true; startX=x; card.classList.add('dragging'); };
+  const onMove = (x)=>{
+    if(!dragging) return;
+    currentX = x - startX;
+    const rot = currentX * 0.06;
+    card.style.transform = 'translateX('+currentX+'px) rotate('+rot+'deg)';
+    card.style.opacity = String(Math.max(0.35, 1 - Math.abs(currentX)/320));
+  };
+  const onEnd = ()=>{
+    if(!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    if(currentX > 90) swipe('like', null);
+    else if(currentX < -90) swipe('pass', null);
+    else { card.style.transform='none'; card.style.opacity='1'; }
+    currentX = 0;
+  };
+  card.onmousedown = e=>{ onStart(e.clientX); e.preventDefault(); };
+  window.onmousemove = e=> onMove(e.clientX);
+  window.onmouseup = onEnd;
+  card.ontouchstart = e=> onStart(e.touches[0].clientX);
+  card.ontouchmove = e=>{ onMove(e.touches[0].clientX); e.preventDefault(); };
+  card.ontouchend = onEnd;
+}
+
+const events = [
+  {title:'Paws & Pearls Fashion Show', month:'JUN', day:'28', time:'5:00 PM', loc:'Trivandrum Club', going:45, cat:'fashion', pets:['bella']},
+  {title:'Best Dressed Pet Contest', month:'JUL', day:'05', time:'11:00 AM', loc:'Kowdiar Park', going:28, cat:'contests', pets:['bella','luna']},
+  {title:'Kitty Catwalk Meetup', month:'JUL', day:'12', time:'4:00 PM', loc:'VJT Hall', going:19, cat:'meetups', pets:['luna']},
+  {title:'Adopt a Friend Drive', month:'JUL', day:'20', time:'10:00 AM', loc:'City Mall', going:62, cat:'adoption', pets:['bella','luna']}
+];
+let eventFilter = 'fashion';
+function applyEventFilter(cat){
+  eventFilter = cat;
+  renderEvents();
+}
+function renderEvents(){
+  const filtered = events.filter(e=>e.cat === eventFilter && matchesPetFilter(e.pets));
+  const list = document.getElementById('event-list');
+  if(!filtered.length){
+    list.innerHTML = '<div class="empty-state"><i class="fa-solid fa-calendar"></i><div>No events for this pet</div></div>';
+    return;
+  }
+  list.innerHTML = filtered.map((e,i)=>`
+    <div class="card event-card anim-item" style="margin-bottom:12px;">
+      <div class="date-badge"><div style="font-size:9px;font-weight:600;">${e.month}</div><div style="font-size:17px;font-weight:700;">${e.day}</div></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);">${e.title}</div>
+        <div style="font-size:10.5px;color:var(--ink-soft);margin-top:4px;"><i class="fa-regular fa-clock"></i> ${e.time} · <i class="fa-solid fa-location-dot"></i> ${e.loc}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+          <div style="font-size:10px;color:var(--gray);"><i class="fa-solid fa-user-group"></i> ${e.going} going</div>
+          <button class="btn-pill-sm" onclick="toggleRSVP(this, '${e.title}')">RSVP</button>
+        </div>
+      </div>
+    </div>`).join('');
+  list.classList.add('visible');
+}
+function toggleRSVP(btn, title){
+  const going = btn.classList.toggle('going');
+  btn.textContent = going ? 'Going ✓' : 'RSVP';
+  btn.style.background = going ? 'var(--green)' : '';
+  btn.style.color = going ? '#fff' : '';
+  showToast(going ? "You're going to "+title+'!' : 'RSVP cancelled','success');
+}
+
+function renderGallery(animate){
+  const colors = ['amber','teal','coral','purple','blue','green'];
+  document.getElementById('gallery-grid').innerHTML = colors.map((c,i)=>`
+    <div class="gallery-item" data-color="${c}" style="aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--${c}-light);cursor:pointer;${animate?'animation:toastIn .35s ease '+(i*0.05)+'s both;':''}" onclick="openGallery('${c}')">${PET_SVG.pug}</div>`).join('');
+}
+function openGallery(color){
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-content').innerHTML = `
+    <div style="border-radius:18px;overflow:hidden;background:var(--${color}-light);margin-bottom:12px;">${PET_SVG.pug}</div>
+    <div style="font-size:14px;font-weight:600;color:var(--ink);">Bella at the park</div>
+    <div style="font-size:11px;color:var(--gray);margin-top:4px;">Jun 2026 · Trivandrum</div>`;
+  lb.classList.add('open');
+}
+function closeLightbox(ev){
+  if(ev.target.id === 'lightbox' || ev.currentTarget?.classList?.contains('lightbox-close'))
+    document.getElementById('lightbox').classList.remove('open');
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  const idx = ALL_SCREENS.indexOf(currentScreen);
+  if(e.key === 'ArrowRight' && idx < ALL_SCREENS.length-1){
+    const next = ALL_SCREENS[idx+1];
+    if(next === 'signup') return;
+    showScreen(next);
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.toggle('active', t.id === 'tab-'+next));
+  }
+  if(e.key === 'ArrowLeft' && idx > 0){
+    const prev = ALL_SCREENS[idx-1];
+    if(prev === 'signup') return;
+    showScreen(prev);
+    document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.toggle('active', t.id === 'tab-'+prev));
+  }
+});
+
+document.getElementById('login-illustration').innerHTML = LOGIN_ILLU;
+initLoginInputs();
+document.getElementById('hero-dog').innerHTML = PET_SVG.golden;
+
+fillAvatarSlots();
+initAutoReveal();
+renderPetCarousel();
+renderQuickNeeds('quick-needs');
+renderQuickNeeds('explore-quick-needs');
+renderServiceGrid('dash-services');
+renderServiceGrid('explore-services');
+renderVets();
+renderGrooming();
+renderDates();
+renderTimes();
+renderProducts();
+updateFoodRecommend();
+updateMatingLabel();
+renderMatch();
+initDragSwipe();
+renderEvents();
+renderGallery();
+initBottomNav();
+initQuickActions();
+initFilterChips();
+initPetFilters();
+initAppLocation();
+initVetDistanceFilter();
+initSearch();
+initLiveClock();
+playScreenEntrance('login', document.getElementById('screen-login'));
+</script>
+</body>
+</html>
