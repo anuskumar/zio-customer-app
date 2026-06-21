@@ -377,6 +377,308 @@ body{
 }
 .pw-toggle:hover{color:var(--orange);background:var(--orange-light);}
 
+/* ── Create Pet Wizard ── */
+#create-pet-form{padding-bottom:88px;}
+.create-pet-hero{
+  margin:0 20px 8px;padding:8px;border-radius:20px;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#FFF8F2 0%,#FFE8F0 45%,#FFE8D4 100%);
+  box-shadow:0 12px 32px rgba(240,119,90,.12),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.create-pet-hero::before{
+  content:'';position:absolute;inset:0;border-radius:22px;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,255,255,.65),transparent 55%);
+  pointer-events:none;z-index:0;
+}
+.create-pet-hero-inner{position:relative;z-index:1;}
+
+/* Compact pet media card — cover + avatar in one */
+.pet-media-card{
+  background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 28px rgba(44,42,38,.08);border:1px solid rgba(255,255,255,.9);
+}
+
+.pet-media-cover{
+  position:relative;height:76px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(120deg,#DFF4EF 0%,#FFE8D4 55%,#FFE4F0 100%);
+  transition:filter .25s;
+}
+.pet-media-cover:hover{filter:brightness(1.03);}
+.pet-media-cover.drag-over{box-shadow:inset 0 0 0 2px var(--teal);}
+.pet-media-cover.has-cover{height:80px;}
+
+.pet-media-cover-empty,.cover-card-empty{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:10px;font-weight:600;color:var(--ink-soft);transition:opacity .3s;
+}
+.pet-media-cover-empty i,.cover-card-empty i{font-size:12px;color:var(--teal);opacity:.8;}
+.cover-upload-card.has-cover .pet-media-cover-empty,
+.cover-upload-card.has-cover .cover-card-empty{opacity:0;pointer-events:none;}
+
+.cover-card-filled,.pet-media-cover-filled{
+  position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;
+}
+.cover-upload-card.has-cover .cover-card-filled{opacity:1;}
+.cover-card-filled img,.pet-media-cover-filled img{width:100%;height:100%;object-fit:cover;}
+
+.pet-media-avatar{
+  position:relative;width:68px;height:68px;margin:-34px auto 0;z-index:3;cursor:pointer;
+}
+.pet-media-av-ring{
+  position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--orange),var(--coral),#FFB8C8,var(--orange));
+  animation:photoCuteSpin 5s linear infinite;opacity:.8;
+}
+@keyframes photoCuteSpin{to{transform:rotate(360deg);}}
+
+.pet-media-av-inner,.photo-upload-card .pet-media-av-shell{
+  position:relative;width:68px;height:68px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(145deg,#FFF0F5,#FFE8D4);border:3px solid #fff;
+  box-shadow:0 6px 20px rgba(240,119,90,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-card-empty,.pet-media-av-empty{
+  position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--coral);transition:opacity .3s;
+}
+.photo-upload-card.has-photo .photo-card-empty,
+.photo-upload-card.has-photo .pet-media-av-empty{opacity:0;pointer-events:none;}
+
+.photo-card-filled,.pet-media-av-filled{
+  position:absolute;inset:0;z-index:3;border-radius:50%;overflow:hidden;
+  opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s var(--ease-spring);
+}
+.photo-upload-card.has-photo .photo-card-filled,
+.photo-upload-card.has-photo .pet-media-av-filled{opacity:1;transform:scale(1);}
+.photo-card-filled img,.pet-media-av-filled img{width:100%;height:100%;object-fit:cover;}
+
+.pet-media-tag{
+  position:absolute;z-index:5;width:28px;height:28px;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  box-shadow:0 3px 10px rgba(44,42,38,.12);transition:transform .2s var(--ease-spring);
+}
+.pet-media-tag:hover{transform:scale(1.1);}
+.pet-media-tag.cover{top:8px;right:8px;color:var(--teal);}
+.pet-media-tag.photo{bottom:0;right:-4px;color:var(--coral);width:26px;height:26px;font-size:9px;}
+
+.pet-media-remove{
+  position:absolute;z-index:6;width:20px;height:20px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.95);color:var(--coral);font-size:8px;cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.pet-media-remove.show{opacity:1;pointer-events:auto;}
+.pet-media-remove.cover{top:8px;left:8px;}
+.pet-media-remove.photo{top:0;left:-2px;}
+
+.cover-upload-shimmer,.photo-upload-shimmer{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);
+}
+.cover-upload-card.uploading .cover-upload-shimmer,
+.photo-upload-card.uploading .photo-upload-shimmer{opacity:1;animation:photoShimmer .8s ease forwards;}
+@keyframes photoShimmer{from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+
+.pet-media-footer{text-align:center;padding:6px 12px 10px;margin-top:0;}
+.pet-media-footer h3{font-size:15px;font-weight:800;color:var(--ink);min-height:20px;line-height:1.2;}
+.pet-media-footer h3.empty{font-size:12px;font-weight:600;color:var(--gray);}
+.pet-media-footer .sub{font-size:9.5px;color:var(--gray);margin-top:4px;}
+
+.pet-media-chips,.photo-status-strip{
+  display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;flex-wrap:wrap;
+}
+.pet-media-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  font-size:9px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--gray);
+  transition:all .3s var(--ease-spring);
+}
+.pet-media-chip i{font-size:8px;}
+.pet-media-chip.done{background:var(--green-light);border-color:transparent;color:var(--green);}
+.pet-media-chip.done.cover-chip{background:var(--teal-light);color:var(--teal);}
+.pet-media-chip.done.photo-chip{background:var(--orange-light);color:var(--orange);}
+
+.photo-card-btn{display:none;}
+.photo-upload-card.drag-over .pet-media-av-inner{box-shadow:0 0 0 3px var(--orange-light),0 6px 20px rgba(232,130,74,.25);}
+
+.create-pet-progress{display:flex;align-items:center;gap:6px;padding:0 20px 16px;}
+.create-pet-progress .step-dot{
+  flex:1;height:4px;border-radius:999px;background:var(--line);position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.create-pet-progress .step-dot.done,.create-pet-progress .step-dot.active{background:var(--orange-light);}
+.create-pet-progress .step-dot.active::after,.create-pet-progress .step-dot.done::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--orange),var(--coral));
+  border-radius:999px;transform-origin:left;
+}
+.create-pet-progress .step-dot.active::after{animation:stepFill .4s var(--ease-out) forwards;}
+.create-pet-progress .step-dot.done::after{transform:scaleX(1);}
+@keyframes stepFill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.create-step{display:none;padding:0 20px;animation:stepIn .4s var(--ease-out) both;}
+.create-step.active{display:block;}
+@keyframes stepIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+.create-step.back{animation:stepInBack .4s var(--ease-out) both;}
+@keyframes stepInBack{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
+.step-heading{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.step-sub{font-size:11px;color:var(--gray);margin-bottom:16px;line-height:1.45;}
+.create-field{margin-bottom:14px;}
+.create-field label{
+  display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+  color:var(--ink-soft);margin-bottom:8px;
+}
+.create-field label i{color:var(--orange);font-size:10px;width:14px;text-align:center;}
+.create-input{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#fff;outline:none;
+  transition:border-color .25s,box-shadow .25s,transform .2s;
+}
+.create-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,130,74,.12);}
+.create-input::placeholder{color:var(--gray);}
+.create-textarea{min-height:88px;resize:vertical;line-height:1.55;}
+.gender-pick{
+  display:flex;gap:6px;background:#fff;border-radius:999px;padding:4px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.gender-opt{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:999px;padding:9px 10px;
+  cursor:pointer;background:transparent;transition:all .25s var(--ease-spring);
+  position:relative;overflow:hidden;min-height:0;
+}
+.gender-opt::before{
+  content:'';position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(135deg,var(--orange),var(--coral));
+  opacity:0;transition:opacity .25s,transform .25s var(--ease-spring);
+}
+.gender-opt i{font-size:13px;position:relative;z-index:1;transition:color .2s,transform .2s var(--ease-spring);}
+.gender-opt span{font-size:11.5px;font-weight:700;color:var(--ink-soft);position:relative;z-index:1;transition:color .2s;}
+.gender-opt.male i{color:var(--blue);}
+.gender-opt.female i{color:var(--coral);}
+.gender-opt:hover span{color:var(--ink);}
+.gender-opt.active::before{opacity:1;}
+.gender-opt.active span{color:#fff;}
+.gender-opt.active.male i,.gender-opt.active.female i{color:#fff;}
+.gender-opt.active i{transform:scale(1.05);}
+.species-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.species-card{
+  border:2px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;
+  cursor:pointer;background:#fff;transition:all .3s var(--ease-spring);
+}
+.species-card .sp-icon{
+  width:44px;height:44px;border-radius:14px;margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  transition:transform .3s var(--ease-spring);
+}
+.species-card .sp-name{font-size:11px;font-weight:600;color:var(--ink);}
+.species-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);}
+.species-card.active{border-color:var(--orange);background:linear-gradient(180deg,#fff,var(--orange-light));box-shadow:0 10px 24px rgba(232,130,74,.18);}
+.species-card.active .sp-icon{transform:scale(1.1) rotate(-4deg);}
+.picker-group{margin-bottom:14px;}
+.picker-label{font-size:11px;font-weight:600;color:var(--gray);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+.picker-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.picker-pill{
+  padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font-size:11.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  transition:all .25s var(--ease-spring);opacity:.55;transform:scale(.98);
+}
+.picker-pill.unlocked{opacity:1;transform:scale(1);}
+.picker-pill:hover:not(.disabled){border-color:var(--orange);color:var(--orange);transform:translateY(-2px);}
+.picker-pill.active{background:linear-gradient(135deg,var(--orange),var(--coral));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(232,130,74,.3);animation:chipSelect .3s var(--ease-spring);}
+.picker-pill.disabled{opacity:.35;cursor:not-allowed;pointer-events:none;}
+.colour-swatches{display:flex;flex-wrap:wrap;gap:8px;}
+.colour-swatch{
+  width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid transparent;
+  transition:transform .25s var(--ease-spring),box-shadow .25s,border-color .25s;
+  box-shadow:inset 0 0 0 1px rgba(44,42,38,.08);
+}
+.colour-swatch:hover{transform:scale(1.12);}
+.colour-swatch.active{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--orange);transform:scale(1.08);}
+.activity-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;}
+.activity-row::-webkit-scrollbar{display:none;}
+.activity-chip{
+  flex-shrink:0;scroll-snap-align:start;padding:10px 14px;border-radius:16px;
+  border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:center;
+  min-width:72px;transition:all .3s var(--ease-spring);
+}
+.activity-chip i{font-size:16px;display:block;margin-bottom:4px;color:var(--gray);transition:color .2s,transform .2s;}
+.activity-chip span{font-size:9.5px;font-weight:600;color:var(--ink-soft);display:block;white-space:nowrap;}
+.activity-chip:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);}
+.activity-chip.active{background:linear-gradient(135deg,var(--teal-light),#fff);border-color:var(--teal);box-shadow:0 6px 16px rgba(47,182,160,.2);}
+.activity-chip.active i{color:var(--teal);transform:scale(1.15);}
+.activity-chip.active span{color:var(--teal);}
+.slider-field{margin-bottom:16px;}
+.slider-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.slider-head label{font-size:11px;font-weight:600;color:var(--ink-soft);margin:0;}
+.slider-value{
+  font-size:12px;font-weight:700;color:var(--orange);background:var(--orange-light);
+  padding:4px 10px;border-radius:999px;min-width:52px;text-align:center;
+  transition:transform .2s var(--ease-spring);
+}
+.slider-value.bump{animation:valueBump .3s var(--ease-spring);}
+@keyframes valueBump{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.create-range{
+  width:100%;height:6px;-webkit-appearance:none;appearance:none;border-radius:999px;
+  background:linear-gradient(90deg,var(--orange) var(--pct,0%),var(--line) var(--pct,0%));
+  outline:none;cursor:pointer;
+}
+.create-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+  border:3px solid var(--orange);box-shadow:0 4px 12px rgba(232,130,74,.35);
+  cursor:pointer;transition:transform .2s var(--ease-spring);
+}
+.create-range::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.toggle-cards{display:grid;grid-template-columns:1fr;gap:8px;}
+.toggle-card{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;
+  border:1.5px solid var(--line);background:#fff;cursor:pointer;
+  transition:all .3s var(--ease-spring);
+}
+.toggle-card .tc-icon{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;transition:transform .3s var(--ease-spring);
+}
+.toggle-card .tc-text{flex:1;}
+.toggle-card .tc-text strong{display:block;font-size:12px;font-weight:600;color:var(--ink);}
+.toggle-card .tc-text small{font-size:10px;color:var(--gray);}
+.toggle-card .tc-check{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;
+  transition:all .25s var(--ease-spring);
+}
+.toggle-card.active{border-color:var(--orange);background:linear-gradient(135deg,#fff,var(--orange-light));box-shadow:0 6px 18px rgba(232,130,74,.12);}
+.toggle-card.active .tc-check{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.1);}
+.toggle-card.active .tc-icon{transform:scale(1.08);}
+.review-card{
+  background:#fff;border-radius:20px;padding:0;box-shadow:var(--shadow-sm);
+  border:1px solid var(--line);margin-bottom:16px;overflow:hidden;
+}
+.review-cover{
+  display:none;height:72px;background:linear-gradient(135deg,var(--teal-light),var(--orange-light));
+  background-size:cover;background-position:center;
+}
+.review-cover.has-img{display:block;}
+.review-card .rc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:16px;padding-top:12px;}
+.review-cover.has-img + .rc-top{padding-top:12px;}
+.review-card .rc-av{width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--orange-light);display:flex;align-items:center;justify-content:center;}
+.review-card .rc-av img{width:100%;height:100%;object-fit:cover;}
+.review-card .rc-name{font-size:15px;font-weight:700;color:var(--ink);}
+.review-card .rc-meta{font-size:10px;color:var(--gray);margin-top:2px;}
+.review-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px;}
+.review-tag{font-size:9px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--orange-light);color:var(--orange);}
+.create-pet-nav{
+  position:absolute;bottom:0;left:0;right:0;padding:12px 20px 20px;
+  display:flex;gap:10px;background:linear-gradient(180deg,transparent,rgba(255,248,242,.92) 25%,var(--bg-bottom));
+  z-index:5;
+}
+.create-pet-nav .btn-back{
+  flex:0 0 auto;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink-soft);font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .25s;
+}
+.create-pet-nav .btn-back:hover{border-color:var(--orange);color:var(--orange);}
+.create-pet-nav .btn-next{flex:1;}
+.create-pet-nav .btn-back.hidden{visibility:hidden;pointer-events:none;}
+#screen-create-pet .screen-scroll{padding-bottom:0;position:relative;}
+#create-pet-form input[type="date"].create-input{color:var(--ink);}
+
 .forgot-link{
   display:flex;align-items:center;justify-content:flex-end;gap:4px;
   font-size:11.5px;color:var(--gray);margin:-8px 0 20px;cursor:pointer;
@@ -494,10 +796,34 @@ button.location-block:active{opacity:.85;}
 }
 .hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
 
-.pet-carousel{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 8px;scroll-snap-type:x mandatory;scroll-behavior:smooth;}
+.pet-section{margin-bottom:4px;}
+.pet-carousel-wrap{
+  display:flex;align-items:stretch;gap:10px;
+  padding:4px 20px 6px;
+}
+.pet-carousel{
+  flex:1;min-width:0;display:flex;gap:10px;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;padding-bottom:2px;
+}
 .pet-carousel::-webkit-scrollbar{display:none;}
+.pet-carousel.has-overflow{
+  mask-image:linear-gradient(to right,#000 calc(100% - 12px),transparent);
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 12px),transparent);
+}
+.pet-add-pin{flex:0 0 96px;flex-shrink:0;}
+.pet-scroll-hint{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:10px;font-weight:600;color:var(--gray);padding:0 20px 4px;
+  animation:fadeUp .4s var(--ease-out) both;
+}
+.pet-scroll-hint i{font-size:8px;color:var(--orange);animation:hintNudge 1.5s ease-in-out infinite;}
+.pet-scroll-hint i:last-child{animation-delay:.75s;}
+@keyframes hintNudge{0%,100%{transform:translateX(0);}50%{transform:translateX(3px);}}
+.pet-scroll-hint.hidden{display:none;}
 .pet-card-dash{
-  min-width:108px;background:#fff;border-radius:18px;padding:12px 10px;text-align:center;
+  flex:0 0 100px;min-width:100px;background:#fff;border-radius:18px;padding:11px 8px;text-align:center;
   box-shadow:var(--shadow-sm);scroll-snap-align:start;cursor:pointer;
   transition:transform .25s var(--ease-spring),box-shadow .25s ease;
 }
@@ -509,9 +835,67 @@ button.location-block:active{opacity:.85;}
 .pet-card-dash .name{font-size:12.5px;font-weight:600;color:var(--ink);}
 .pet-card-dash .breed{font-size:10px;color:var(--gray);margin-top:1px;}
 .pet-card-dash .status{font-size:9px;font-weight:600;padding:4px 8px;border-radius:999px;margin-top:8px;display:inline-block;}
-.pet-card-dash.add{border:2px dashed var(--orange);background:rgba(255,255,255,.7);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:148px;}
-.pet-card-dash.add .plus{font-size:22px;color:var(--orange);margin-bottom:4px;}
-.pet-card-dash.add span{font-size:11px;font-weight:600;color:var(--orange);}
+.pet-card-dash.add{
+  width:96px;min-width:96px;height:100%;cursor:pointer;
+  border:1.5px dashed rgba(232,130,74,.45);
+  background:linear-gradient(165deg,#FFF8F2 0%,#FFE8F0 42%,#FFE8D4 100%);
+  box-shadow:0 6px 20px rgba(240,119,90,.1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease-spring),border-color .3s,box-shadow .3s;
+}
+.pet-card-dash.add::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.75),transparent 60%);
+  pointer-events:none;
+}
+.pet-card-dash.add::after{
+  content:'';position:absolute;inset:-40%;z-index:0;
+  background:conic-gradient(from 0deg,transparent,rgba(255,143,171,.08),transparent,rgba(232,130,74,.1),transparent);
+  animation:addGlowSpin 8s linear infinite;pointer-events:none;
+}
+@keyframes addGlowSpin{to{transform:rotate(360deg);}}
+.pet-card-dash.add:hover{
+  transform:translateY(-4px);
+  border-color:rgba(240,119,90,.65);
+  box-shadow:0 10px 28px rgba(240,119,90,.18),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.pet-card-dash.add:active{transform:scale(.96);}
+
+.add-deco{
+  position:absolute;z-index:1;font-size:7px;pointer-events:none;opacity:.55;
+  animation:addDecoFloat 3s ease-in-out infinite;
+}
+.add-deco.d1{top:10px;right:10px;color:var(--coral);font-size:6px;}
+.add-deco.d2{bottom:12px;left:9px;color:var(--orange);animation-delay:1.2s;}
+@keyframes addDecoFloat{0%,100%{transform:translateY(0) scale(1);opacity:.45;}50%{transform:translateY(-3px) scale(1.15);opacity:.75;}}
+
+.add-avatar-wrap{
+  position:relative;width:44px;height:44px;margin-bottom:5px;z-index:2;
+}
+.add-av-ring{
+  position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--orange),var(--coral),#FFB8C8,var(--orange));
+  animation:photoCuteSpin 5s linear infinite;opacity:.85;
+}
+.add-av-core{
+  position:relative;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#FFF0F5);
+  border:2.5px solid #fff;
+  box-shadow:0 4px 14px rgba(232,130,74,.22);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .35s var(--ease-spring);
+}
+.add-av-core i{font-size:15px;color:var(--orange);font-weight:700;}
+.pet-card-dash.add:hover .add-av-core{transform:scale(1.08);}
+.pet-card-dash.add:hover .add-av-ring{animation-duration:3s;}
+
+.pet-card-dash.add .add-label{
+  font-size:10.5px;font-weight:800;color:var(--ink);position:relative;z-index:2;line-height:1.2;
+}
+.pet-card-dash.add .add-sub{
+  font-size:8px;font-weight:600;color:var(--coral);position:relative;z-index:2;letter-spacing:.02em;
+}
 
 .quick-needs{display:flex;justify-content:space-between;padding:0 20px;gap:8px;}
 .quick-need{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
@@ -777,6 +1161,46 @@ button.location-block:active{opacity:.85;}
 .filter-tile:active{transform:scale(.96);}
 
 .pet-filter-label{font-size:11px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;padding:0 20px;margin-top:10px;}
+.pet-filter-wrap{position:relative;margin-top:6px;}
+.pet-filter-wrap .pet-filter{
+  margin-top:0!important;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;padding:2px 20px 8px;
+  scrollbar-width:none;
+}
+.pet-filter-wrap .pet-filter::-webkit-scrollbar{display:none;}
+.pet-filter-wrap.can-scroll-left::before,
+.pet-filter-wrap.can-scroll-right::after{
+  content:'';position:absolute;top:0;height:calc(100% - 12px);width:32px;z-index:2;
+  pointer-events:none;opacity:0;transition:opacity .25s;
+}
+.pet-filter-wrap.can-scroll-left::before{
+  left:0;opacity:1;
+  background:linear-gradient(to right,var(--bg-top) 15%,rgba(255,248,242,.85) 45%,transparent);
+}
+.pet-filter-wrap.can-scroll-right::after{
+  right:0;opacity:1;
+  background:linear-gradient(to left,var(--bg-top) 15%,rgba(255,248,242,.85) 45%,transparent);
+}
+.pet-filter-track{
+  height:4px;margin:2px 24px 0;border-radius:999px;
+  background:rgba(44,42,38,.08);position:relative;overflow:hidden;
+  opacity:0;transform:scaleX(.94);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out);
+}
+.pet-filter-wrap.is-scrollable .pet-filter-track{opacity:1;transform:scaleX(1);}
+.pet-filter-track-thumb{
+  position:absolute;top:0;left:0;height:100%;min-width:36px;border-radius:999px;
+  background:linear-gradient(90deg,var(--orange),var(--coral));
+  box-shadow:0 1px 6px rgba(232,130,74,.4);
+  transition:transform .1s ease-out,width .1s ease-out;
+  will-change:transform,width;
+}
+#screen-vet .pet-filter-track{background:rgba(47,182,160,.12);}
+#screen-vet .pet-filter-track-thumb{
+  background:linear-gradient(90deg,var(--teal),#45d4bc);
+  box-shadow:0 1px 6px rgba(47,182,160,.45);
+}
+.pet-switch .chip{scroll-snap-align:start;}
 .pet-switch .chip{transition:transform .2s var(--ease-spring),background .2s,box-shadow .2s;}
 .pet-switch .chip.active{animation:chipSelect .3s var(--ease-spring);}
 .pet-switch .chip .avatar-slot{box-shadow:none;}
@@ -817,7 +1241,16 @@ button.location-block:active{opacity:.85;}
 }
 
 .phone-screen.dark-mode{--bg-top:#1a1816;--bg-bottom:#242220;--ink:#F5F0EA;--ink-soft:#B8B0A6;--gray:#8A8278;--line:#3A3632;background:linear-gradient(180deg,#1a1816 0,#242220 260px,#2C2A26 260px);}
-.phone-screen.dark-mode .card,.phone-screen.dark-mode .login-sheet,.phone-screen.dark-mode .bottom-nav,.phone-screen.dark-mode .footer-bar,.phone-screen.dark-mode .pet-card-dash,.phone-screen.dark-mode .service-card-dash,.phone-screen.dark-mode .menu-list{background:#2C2A26;}
+.phone-screen.dark-mode .pet-filter-wrap.can-scroll-left::before{background:linear-gradient(to right,#1a1816 15%,rgba(26,24,22,.85) 45%,transparent);}
+.phone-screen.dark-mode .pet-filter-wrap.can-scroll-right::after{background:linear-gradient(to left,#1a1816 15%,rgba(26,24,22,.85) 45%,transparent);}
+.phone-screen.dark-mode .pet-filter-track{background:rgba(255,255,255,.08);}
+.phone-screen.dark-mode .pet-card-dash.add{
+  background:linear-gradient(165deg,#2C2A26 0%,rgba(240,119,90,.12) 50%,rgba(255,143,171,.08) 100%);
+  border-color:rgba(232,130,74,.35);
+  box-shadow:0 6px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.phone-screen.dark-mode .add-av-core{background:linear-gradient(145deg,#3A3632,#2C2A26);}
+.phone-screen.dark-mode .pet-card-dash.add .add-label{color:var(--ink);}
 .phone-screen.dark-mode .icon-btn{background:#3A3632;}
 .phone-screen.dark-mode #screen-login .screen-scroll{background:linear-gradient(165deg,#1a1816 0%,#242220 50%,#2C2A26 100%)!important;}
 .phone-screen.dark-mode .login-brand{-webkit-text-fill-color:var(--ink);background:none;color:var(--ink);}
@@ -935,8 +1368,8 @@ button.location-block:active{opacity:.85;}
           </div>
           <div class="login-sheet">
             <div class="login-sheet-handle"></div>
-            <div class="login-field"><label><i class="fa-solid fa-user"></i> Full Name</label><div class="login-input-wrap"><input type="text" placeholder="Enter your name"></div></div>
-            <div class="login-field"><label><i class="fa-solid fa-envelope"></i> Email</label><div class="login-input-wrap"><input type="email" placeholder="Enter your email"></div></div>
+            <div class="login-field"><label><i class="fa-solid fa-user"></i> Full Name</label><div class="login-input-wrap"><input type="text" id="signup-name" placeholder="Enter your name"></div></div>
+            <div class="login-field"><label><i class="fa-solid fa-envelope"></i> Email</label><div class="login-input-wrap"><input type="email" id="signup-email" placeholder="Enter your email"></div></div>
             <div class="login-field"><label><i class="fa-solid fa-lock"></i> Password</label><div class="login-input-wrap pw-wrap"><input type="password" id="signup-password" placeholder="Create password"><button class="pw-toggle" onclick="togglePassword('signup-password', this)"><i class="fa-regular fa-eye"></i></button></div></div>
             <button class="btn-primary signin-btn" style="animation-delay:.55s;" onclick="doSignup(event)">Create Account</button>
             <div class="auth-footer reveal reveal-d6" style="margin-top:18px;">Already have an account? <a onclick="showScreen('login')">Sign In</a></div>
@@ -973,7 +1406,24 @@ button.location-block:active{opacity:.85;}
             </div>
           </div>
           <div class="section-label reveal reveal-d2" style="margin-top:16px;">My Pets <span class="link" onclick="showScreen('profile')">See All</span></div>
-          <div class="pet-carousel reveal reveal-d3" id="pet-carousel"></div>
+          <div class="pet-section reveal reveal-d3">
+            <div class="pet-carousel-wrap">
+              <div class="pet-carousel" id="pet-carousel"></div>
+              <div class="pet-add-pin">
+                <div class="pet-card-dash add" id="pet-add-card" onclick="openCreatePet()" role="button" tabindex="0" aria-label="Add new pet">
+                  <i class="fa-solid fa-heart add-deco d1"></i>
+                  <i class="fa-solid fa-paw add-deco d2"></i>
+                  <div class="add-avatar-wrap">
+                    <div class="add-av-ring"></div>
+                    <div class="add-av-core"><i class="fa-solid fa-plus"></i></div>
+                  </div>
+                  <span class="add-label">Add Pet</span>
+                  <span class="add-sub">New friend ♡</span>
+                </div>
+              </div>
+            </div>
+            <div class="pet-scroll-hint hidden" id="pet-scroll-hint"><i class="fa-solid fa-chevron-left"></i> Swipe for more pets <i class="fa-solid fa-chevron-right"></i></div>
+          </div>
           <div class="section-label reveal reveal-d4">Quick Needs</div>
           <div class="quick-needs reveal reveal-d5" id="quick-needs"></div>
           <div class="section-label reveal reveal-d6" style="margin-top:16px;">All Services <span class="link" onclick="showScreen('explore')">See All</span></div>
@@ -1017,6 +1467,7 @@ button.location-block:active{opacity:.85;}
             <div style="font-size:12px;color:var(--gray);margin-top:2px;" class="reveal reveal-d2">anu@zio.pet · Trivandrum</div>
           </div>
           <div class="menu-list reveal reveal-d3 list-stagger">
+            <div class="menu-item anim-item" onclick="openCreatePet()"><span class="menu-icon" style="background:var(--orange-light);color:var(--orange);"><i class="fa-solid fa-plus"></i></span><span>Add Pet</span><i class="fa-solid fa-chevron-right chev"></i></div>
             <div class="menu-item anim-item" onclick="showScreen('profile')"><span class="menu-icon" style="background:var(--orange-light);color:var(--orange);"><i class="fa-solid fa-paw"></i></span><span>My Pets</span><i class="fa-solid fa-chevron-right chev"></i></div>
             <div class="menu-item anim-item" onclick="showToast('Orders coming soon','info')"><span class="menu-icon" style="background:var(--blue-light);color:var(--blue);"><i class="fa-solid fa-box"></i></span><span>My Orders</span><i class="fa-solid fa-chevron-right chev"></i></div>
             <div class="menu-item anim-item" onclick="showToast('Appointments saved','info')"><span class="menu-icon" style="background:var(--teal-light);color:var(--teal);"><i class="fa-solid fa-calendar-check"></i></span><span>Appointments</span><i class="fa-solid fa-chevron-right chev"></i></div>
@@ -1127,6 +1578,229 @@ button.location-block:active{opacity:.85;}
           <div class="nav-item active"><i class="fa-solid fa-house"></i>Home</div>
           <div class="nav-item"><i class="fa-solid fa-compass"></i>Explore</div>
           <div class="nav-item"><i class="fa-solid fa-user"></i>Profile</div>
+        </div>
+      </div>
+
+      <!-- CREATE PET -->
+      <div class="screen" id="screen-create-pet">
+        <div class="screen-scroll">
+          <div class="status-bar"><span>9:41</span><div class="status-icons"><div class="signal-bars"><span style="height:4px;"></span><span style="height:6px;"></span><span style="height:8px;"></span><span style="height:10px;"></span></div><i class="fa-solid fa-wifi" style="font-size:12px;"></i><div class="battery"><i></i></div></div></div>
+          <div class="page-header">
+            <button class="icon-btn" type="button" onclick="showScreen('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="page-title">Add New Pet</span>
+            <div style="width:36px;"></div>
+          </div>
+
+          <div class="create-pet-hero reveal">
+            <div class="create-pet-hero-inner">
+              <div class="pet-media-card">
+                <div class="cover-upload-card" id="cover-upload-card">
+                  <div class="pet-media-cover" id="pet-media-cover-zone" role="button" tabindex="0" aria-label="Upload cover image">
+                    <div class="cover-upload-shimmer"></div>
+                    <div class="cover-card-empty pet-media-cover-empty" id="cover-card-empty">
+                      <i class="fa-solid fa-image"></i> Tap to add cover
+                    </div>
+                    <div class="cover-card-filled pet-media-cover-filled">
+                      <img id="pet-cover-preview" alt="Cover preview">
+                    </div>
+                    <button type="button" class="pet-media-tag cover" onclick="triggerCoverPhoto(event)" aria-label="Change cover"><i class="fa-solid fa-camera"></i></button>
+                    <button type="button" class="pet-media-remove cover" id="cover-remove-btn" onclick="removeCoverPhoto(event)" aria-label="Remove cover"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+
+                <div class="photo-upload-card" id="photo-upload-card" role="button" tabindex="0" aria-label="Upload pet photo">
+                  <div class="pet-media-avatar">
+                    <div class="pet-media-av-ring"></div>
+                    <div class="pet-media-av-inner">
+                      <div class="photo-upload-shimmer"></div>
+                      <div class="photo-card-empty pet-media-av-empty" id="photo-card-empty"><i class="fa-solid fa-paw"></i></div>
+                      <div class="photo-card-filled pet-media-av-filled" id="photo-card-filled">
+                        <img id="pet-image-preview" alt="Pet preview">
+                      </div>
+                    </div>
+                    <button type="button" class="pet-media-tag photo" onclick="triggerPetPhoto(event)" aria-label="Change photo"><i class="fa-solid fa-camera"></i></button>
+                    <button type="button" class="pet-media-remove photo" id="photo-remove-btn" onclick="removePetPhoto(event)" aria-label="Remove photo"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+
+                <div class="pet-media-footer">
+                  <h3 id="pet-live-name" class="empty">Your new best friend</h3>
+                  <div class="sub" id="pet-live-sub">Tap above to add photos · Step <span id="pet-step-num">1</span> of 4</div>
+                  <div class="pet-media-chips" id="photo-status-strip">
+                    <span class="pet-media-chip cover-chip" id="cover-status-chip"><i class="fa-solid fa-panorama"></i> Cover</span>
+                    <span class="pet-media-chip photo-chip" id="photo-status-chip"><i class="fa-solid fa-camera"></i> Photo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="create-pet-progress" id="pet-progress">
+            <div class="step-dot active" data-step-dot="1"></div>
+            <div class="step-dot" data-step-dot="2"></div>
+            <div class="step-dot" data-step-dot="3"></div>
+            <div class="step-dot" data-step-dot="4"></div>
+          </div>
+
+          <form id="create-pet-form" onsubmit="submitCreatePet(event)">
+            <input type="hidden" id="pet-gender" name="gender" value="male">
+            <input type="hidden" id="pet-species" name="species" value="">
+            <input type="hidden" id="pet-type" name="type" value="">
+            <input type="hidden" id="pet-breed" name="breed" value="">
+            <input type="hidden" id="pet-primary-colour" name="primary_colour" value="">
+            <input type="hidden" id="pet-activity" name="activity_level" value="moderate">
+            <input type="file" id="pet-display-image" name="display_image" accept="image/*" hidden>
+            <input type="file" id="pet-cover-image" name="cover_image" accept="image/*" hidden>
+
+            <!-- Step 1: Identity -->
+            <div class="create-step active" data-step="1">
+              <div class="step-heading">Who's joining the family?</div>
+              <div class="step-sub">Tap the banner or avatar above, then fill in the basics.</div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-signature"></i> Pet Name</label>
+                <input type="text" class="create-input" id="pet-name" name="name" placeholder="e.g. Bella, Luna, Max…" required autocomplete="off">
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                <div class="gender-pick" id="gender-pick">
+                  <div class="gender-opt male active" data-gender="male" onclick="pickGender('male')">
+                    <i class="fa-solid fa-mars"></i><span>Male</span>
+                  </div>
+                  <div class="gender-opt female" data-gender="female" onclick="pickGender('female')">
+                    <i class="fa-solid fa-venus"></i><span>Female</span>
+                  </div>
+                </div>
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-cake-candles"></i> Birthday</label>
+                <input type="date" class="create-input" id="pet-dob" name="date_of_birth">
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label><i class="fa-solid fa-hourglass-half" style="color:var(--orange);margin-right:4px;"></i> Age</label>
+                  <span class="slider-value" id="pet-age-label">12 mo</span>
+                </div>
+                <input type="range" class="create-range" id="pet-age-range" min="1" max="180" value="12" oninput="syncAgeSlider(this.value)">
+                <input type="hidden" id="pet-age" name="age" value="12">
+              </div>
+            </div>
+
+            <!-- Step 2: Classification -->
+            <div class="create-step" data-step="2">
+              <div class="step-heading">What kind of pet?</div>
+              <div class="step-sub">Pick species, then type and breed — options unlock as you go.</div>
+              <div class="picker-label">Species</div>
+              <div class="species-grid" id="species-picker"></div>
+              <div class="picker-group" id="type-group" style="opacity:.4;pointer-events:none;">
+                <div class="picker-label">Type</div>
+                <div class="picker-pills" id="type-picker"></div>
+              </div>
+              <div class="picker-group" id="breed-group" style="opacity:.4;pointer-events:none;">
+                <div class="picker-label">Breed</div>
+                <div class="picker-pills" id="breed-picker"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Physical & lifestyle -->
+            <div class="create-step" data-step="3">
+              <div class="step-heading">Size, colour &amp; energy</div>
+              <div class="step-sub">Slide to set measurements — all optional but helpful.</div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label>Height</label>
+                  <span class="slider-value" id="pet-height-label">— cm</span>
+                </div>
+                <input type="range" class="create-range" id="pet-height-range" min="10" max="100" value="40" oninput="syncMeasureSlider('height',this)">
+                <input type="hidden" id="pet-height" name="height_in_cm" value="">
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label>Weight</label>
+                  <span class="slider-value" id="pet-weight-label">— kg</span>
+                </div>
+                <input type="range" class="create-range" id="pet-weight-range" min="1" max="80" value="15" oninput="syncMeasureSlider('weight',this)">
+                <input type="hidden" id="pet-weight" name="weight_in_kg" value="">
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-palette"></i> Primary Colour</label>
+                <div class="colour-swatches" id="colour-picker">
+                  <div class="colour-swatch" data-colour="black" style="background:#1a1a1a" title="Black" onclick="pickColour('black',this)"></div>
+                  <div class="colour-swatch" data-colour="white" style="background:#f5f5f0" title="White" onclick="pickColour('white',this)"></div>
+                  <div class="colour-swatch" data-colour="brown" style="background:#6B4226" title="Brown" onclick="pickColour('brown',this)"></div>
+                  <div class="colour-swatch" data-colour="golden" style="background:#D4A853" title="Golden" onclick="pickColour('golden',this)"></div>
+                  <div class="colour-swatch" data-colour="grey" style="background:#8A8580" title="Grey" onclick="pickColour('grey',this)"></div>
+                  <div class="colour-swatch" data-colour="cream" style="background:#F5E6C8" title="Cream" onclick="pickColour('cream',this)"></div>
+                  <div class="colour-swatch" data-colour="fawn" style="background:#C4A882" title="Fawn" onclick="pickColour('fawn',this)"></div>
+                  <div class="colour-swatch" data-colour="red" style="background:#B84A32" title="Red" onclick="pickColour('red',this)"></div>
+                  <div class="colour-swatch" data-colour="other" style="background:linear-gradient(135deg,#E8824A,#2FB6A0,#9B7FE0)" title="Other" onclick="pickColour('other',this)"></div>
+                </div>
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-swatchbook"></i> Other Colours</label>
+                <input type="text" class="create-input" id="pet-other-colours" name="other_colours" placeholder="white, cream (comma-separated)">
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-paintbrush"></i> Colour Notes</label>
+                <input type="text" class="create-input" id="pet-colour-desc" name="colour_description" placeholder="e.g. Light golden with white chest">
+              </div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-person-running"></i> Activity Level</label>
+                <div class="activity-row" id="activity-picker">
+                  <div class="activity-chip" data-activity="sedentary" onclick="pickActivity('sedentary',this)"><i class="fa-solid fa-couch"></i><span>Sedentary</span></div>
+                  <div class="activity-chip" data-activity="low" onclick="pickActivity('low',this)"><i class="fa-solid fa-person-walking"></i><span>Low</span></div>
+                  <div class="activity-chip active" data-activity="moderate" onclick="pickActivity('moderate',this)"><i class="fa-solid fa-paw"></i><span>Moderate</span></div>
+                  <div class="activity-chip" data-activity="active" onclick="pickActivity('active',this)"><i class="fa-solid fa-person-running"></i><span>Active</span></div>
+                  <div class="activity-chip" data-activity="very_active" onclick="pickActivity('very_active',this)"><i class="fa-solid fa-bolt"></i><span>Very Active</span></div>
+                </div>
+              </div>
+              <div class="toggle-cards" style="margin-top:4px;">
+                <div class="toggle-card" id="toggle-hairy" onclick="togglePetFlag('hairy')">
+                  <div class="tc-icon" style="background:var(--amber-light);color:var(--amber);"><i class="fa-solid fa-wind"></i></div>
+                  <div class="tc-text"><strong>Hairy coat</strong><small>Long or thick fur</small></div>
+                  <div class="tc-check"><i class="fa-solid fa-check"></i></div>
+                  <input type="checkbox" id="pet-is-hairy" name="is_hairy" hidden>
+                </div>
+                <div class="toggle-card" id="toggle-allergic" onclick="togglePetFlag('allergic')">
+                  <div class="tc-icon" style="background:var(--coral-light);color:var(--coral);"><i class="fa-solid fa-virus"></i></div>
+                  <div class="tc-text"><strong>Has allergies</strong><small>Food or environmental</small></div>
+                  <div class="tc-check"><i class="fa-solid fa-check"></i></div>
+                  <input type="checkbox" id="pet-is-allergic" name="is_allergic" hidden>
+                </div>
+                <div class="toggle-card" id="toggle-breeding" onclick="togglePetFlag('breeding')">
+                  <div class="tc-icon" style="background:var(--purple-light);color:var(--purple);"><i class="fa-solid fa-heart"></i></div>
+                  <div class="tc-text"><strong>Ready for breeding</strong><small>Open to mating matches</small></div>
+                  <div class="tc-check"><i class="fa-solid fa-check"></i></div>
+                  <input type="checkbox" id="pet-breeding" name="is_ready_for_breeding" hidden>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: About & review -->
+            <div class="create-step" data-step="4">
+              <div class="step-heading">Almost there!</div>
+              <div class="step-sub">Add a short bio and review before creating the profile.</div>
+              <div class="create-field">
+                <label><i class="fa-solid fa-align-left"></i> About the Pet</label>
+                <textarea class="create-input create-textarea" id="pet-about" name="about_the_pet" placeholder="Personality, favourite toys, quirks…"></textarea>
+              </div>
+              <div class="review-card" id="pet-review-card">
+                <div class="review-cover" id="review-cover"></div>
+                <div class="rc-top">
+                  <div class="rc-av" id="review-avatar"><i class="fa-solid fa-paw" style="color:var(--orange);"></i></div>
+                  <div>
+                    <div class="rc-name" id="review-name">—</div>
+                    <div class="rc-meta" id="review-meta">—</div>
+                  </div>
+                </div>
+                <div class="review-tags" id="review-tags"></div>
+              </div>
+            </div>
+
+            <div class="create-pet-nav">
+              <button type="button" class="btn-back hidden" id="pet-back-btn" onclick="petWizardBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button type="button" class="btn-primary signin-btn btn-next" id="pet-next-btn" onclick="petWizardNext()"><span>Continue</span><i class="fa-solid fa-arrow-right btn-arrow"></i></button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -1344,8 +2018,697 @@ button.location-block:active{opacity:.85;}
 
 <script>
 let currentScreen = 'login';
-const ALL_SCREENS = ['login','signup','dashboard','explore','user','profile','vet','grooming','food','mating','events'];
+const ALL_SCREENS = ['login','signup','dashboard','explore','user','profile','create-pet','vet','grooming','food','mating','events'];
 const MAIN_NAV = ['dashboard','explore','user'];
+
+// Lookup data shaped like Petrise API: /api/pet-species/, /api/pet-types/, /api/pet-breeds/
+const PET_LOOKUP = {
+  species: [
+    {id: 1, name: 'Dog'},
+    {id: 2, name: 'Cat'},
+    {id: 3, name: 'Bird'}
+  ],
+  types: [
+    {id: 1, name: 'Companion Dog', species: 1},
+    {id: 2, name: 'Working Dog', species: 1},
+    {id: 3, name: 'Domestic Cat', species: 2},
+    {id: 4, name: 'Parrot', species: 3}
+  ],
+  breeds: [
+    {id: 1, name: 'Pug', pet_type: 1},
+    {id: 2, name: 'Golden Retriever', pet_type: 1},
+    {id: 3, name: 'German Shepherd', pet_type: 2},
+    {id: 4, name: 'Persian', pet_type: 3},
+    {id: 5, name: 'Tuxedo', pet_type: 3},
+    {id: 6, name: 'Cockatiel', pet_type: 4}
+  ]
+};
+
+let nextPetId = 100;
+
+function lookupBreedName(breedId){
+  return PET_LOOKUP.breeds.find(b => b.id === breedId)?.name || 'Pet';
+}
+
+function lookupSpeciesName(speciesId){
+  return PET_LOOKUP.species.find(s => s.id === speciesId)?.name || '';
+}
+
+function mapStoredPetToCarousel(pet){
+  const speciesName = lookupSpeciesName(pet.species).toLowerCase();
+  const petAvatar = speciesName.includes('cat') ? 'tuxedo' : speciesName.includes('bird') ? 'golden' : 'pug';
+  const ageLabel = pet.age >= 12 ? Math.floor(pet.age / 12) + ' yr' + (Math.floor(pet.age / 12) > 1 ? 's' : '') : pet.age + ' mo';
+  return {
+    id: String(pet.id),
+    name: pet.name,
+    breed: lookupBreedName(pet.breed),
+    pet: petAvatar,
+    status: ageLabel,
+    statusBg: 'var(--green-light)',
+    statusColor: 'var(--green)',
+    raw: pet
+  };
+}
+
+function loadSavedPets(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('zio_created_pets') || '[]');
+    saved.forEach(p => {
+      if(!MY_PETS.find(x => x.id === String(p.id))){
+        MY_PETS.push(mapStoredPetToCarousel(p));
+        if(p.id >= nextPetId) nextPetId = p.id + 1;
+      }
+    });
+  } catch {}
+}
+
+function saveCreatedPet(pet){
+  const saved = JSON.parse(localStorage.getItem('zio_created_pets') || '[]');
+  saved.push(pet);
+  localStorage.setItem('zio_created_pets', JSON.stringify(saved));
+}
+
+let petWizardStep = 1;
+const PET_WIZARD_STEPS = 4;
+const SPECIES_META = {
+  1: {icon:'fa-dog', bg:'var(--amber-light)', color:'var(--amber)'},
+  2: {icon:'fa-cat', bg:'var(--purple-light)', color:'var(--purple)'},
+  3: {icon:'fa-dove', bg:'var(--teal-light)', color:'var(--teal)'}
+};
+
+function updateImagesStatus(){
+  const hasDisplay = document.getElementById('pet-image-preview')?.src?.startsWith('data:');
+  const hasCover = document.getElementById('pet-cover-preview')?.src?.startsWith('data:');
+  document.getElementById('cover-status-chip')?.classList.toggle('done', hasCover);
+  document.getElementById('photo-status-chip')?.classList.toggle('done', hasDisplay);
+}
+
+function updatePhotoUI(hasPhoto){
+  const card = document.getElementById('photo-upload-card');
+  card?.classList.toggle('has-photo', hasPhoto);
+  document.getElementById('photo-remove-btn')?.classList.toggle('show', hasPhoto);
+  updateImagesStatus();
+}
+
+function updateCoverUI(hasCover){
+  document.getElementById('cover-upload-card')?.classList.toggle('has-cover', hasCover);
+  document.getElementById('pet-media-cover-zone')?.classList.toggle('has-cover', hasCover);
+  document.getElementById('cover-remove-btn')?.classList.toggle('show', hasCover);
+  updateImagesStatus();
+  updatePetReview();
+}
+
+function triggerCoverPhoto(ev){
+  ev?.stopPropagation();
+  ev?.preventDefault();
+  document.getElementById('pet-cover-image')?.click();
+}
+
+function removeCoverPhoto(ev){
+  ev?.stopPropagation();
+  ev?.preventDefault();
+  const input = document.getElementById('pet-cover-image');
+  const preview = document.getElementById('pet-cover-preview');
+  if(input) input.value = '';
+  if(preview) preview.src = '';
+  updateCoverUI(false);
+  showToast('Cover removed','info');
+}
+
+function handleCoverPhotoFile(file){
+  if(!file || !file.type.startsWith('image/')){
+    showToast('Please choose an image file','default');
+    return;
+  }
+  const card = document.getElementById('cover-upload-card');
+  const preview = document.getElementById('pet-cover-preview');
+  card?.classList.add('uploading');
+  const reader = new FileReader();
+  reader.onload = e => {
+    setTimeout(() => {
+      if(preview) preview.src = e.target.result;
+      card?.classList.remove('uploading');
+      updateCoverUI(true);
+      showToast('Cover looks wonderful!','success');
+    }, 400);
+  };
+  reader.readAsDataURL(file);
+}
+
+function triggerPetPhoto(ev){
+  ev?.stopPropagation();
+  ev?.preventDefault();
+  document.getElementById('pet-display-image')?.click();
+}
+
+function removePetPhoto(ev){
+  ev?.stopPropagation();
+  ev?.preventDefault();
+  const input = document.getElementById('pet-display-image');
+  const preview = document.getElementById('pet-image-preview');
+  if(input) input.value = '';
+  if(preview) preview.src = '';
+  updatePhotoUI(false);
+  showToast('Photo removed','info');
+  updatePetReview();
+}
+
+function photoUploadBurst(){
+  const card = document.getElementById('photo-upload-card');
+  if(!card) return;
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const icons = ['fa-heart','fa-paw','fa-star','fa-heart'];
+  const colors = ['#F0775A','#FF8FAB','#E8824A','#FFB8C8'];
+  for(let i = 0; i < 12; i++){
+    const p = document.createElement('div');
+    p.className = 'burst-particle';
+    p.innerHTML = '<i class="fa-solid '+icons[i % icons.length]+'"></i>';
+    p.style.color = colors[i % colors.length];
+    const angle = (i / 12) * Math.PI * 2;
+    const dist = 35 + Math.random() * 45;
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+
+function handlePetPhotoFile(file){
+  if(!file || !file.type.startsWith('image/')){
+    showToast('Please choose an image file','default');
+    return;
+  }
+  const card = document.getElementById('photo-upload-card');
+  const preview = document.getElementById('pet-image-preview');
+  card?.classList.add('uploading');
+  const reader = new FileReader();
+  reader.onload = e => {
+    setTimeout(() => {
+      if(preview) preview.src = e.target.result;
+      card?.classList.remove('uploading');
+      updatePhotoUI(true);
+      photoUploadBurst();
+      showToast('Absolutely adorable!','success');
+      updatePetReview();
+    }, 450);
+  };
+  reader.readAsDataURL(file);
+}
+
+function formatAgeLabel(months){
+  const m = parseInt(months, 10);
+  if(m >= 12){
+    const y = Math.floor(m / 12);
+    const rem = m % 12;
+    return y + ' yr' + (y > 1 ? 's' : '') + (rem ? ' ' + rem + ' mo' : '');
+  }
+  return m + ' mo';
+}
+
+function updateRangeFill(slider){
+  const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+  slider.style.setProperty('--pct', pct + '%');
+}
+
+function syncAgeSlider(val){
+  document.getElementById('pet-age').value = val;
+  const label = document.getElementById('pet-age-label');
+  label.textContent = formatAgeLabel(val);
+  label.classList.remove('bump'); void label.offsetWidth; label.classList.add('bump');
+  updateRangeFill(document.getElementById('pet-age-range'));
+  updatePetLivePreview();
+}
+
+function syncMeasureSlider(kind, slider){
+  updateRangeFill(slider);
+  const label = document.getElementById('pet-' + kind + '-label');
+  const hidden = document.getElementById('pet-' + kind);
+  const unit = kind === 'height' ? ' cm' : ' kg';
+  label.textContent = slider.value + unit;
+  label.classList.remove('bump'); void label.offsetWidth; label.classList.add('bump');
+  hidden.value = parseFloat(slider.value);
+}
+
+function pickGender(g){
+  document.getElementById('pet-gender').value = g;
+  document.querySelectorAll('.gender-opt').forEach(el => el.classList.toggle('active', el.dataset.gender === g));
+  updatePetLivePreview();
+}
+
+function pickColour(colour, el){
+  document.getElementById('pet-primary-colour').value = colour;
+  document.querySelectorAll('.colour-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  updatePetReview();
+}
+
+function pickActivity(level, el){
+  document.getElementById('pet-activity').value = level;
+  document.querySelectorAll('.activity-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  updatePetReview();
+}
+
+function togglePetFlag(flag){
+  const map = {
+    hairy: {card:'toggle-hairy', input:'pet-is-hairy'},
+    allergic: {card:'toggle-allergic', input:'pet-is-allergic'},
+    breeding: {card:'toggle-breeding', input:'pet-breeding'}
+  };
+  const cfg = map[flag];
+  const input = document.getElementById(cfg.input);
+  const card = document.getElementById(cfg.card);
+  input.checked = !input.checked;
+  card.classList.toggle('active', input.checked);
+  card.style.animation = 'none'; void card.offsetWidth;
+  card.style.animation = 'chipSelect .35s var(--ease-spring)';
+  updatePetReview();
+}
+
+function renderSpeciesPicker(){
+  const el = document.getElementById('species-picker');
+  if(!el) return;
+  el.innerHTML = PET_LOOKUP.species.map(s => {
+    const meta = SPECIES_META[s.id] || {icon:'fa-paw', bg:'var(--orange-light)', color:'var(--orange)'};
+    return `<div class="species-card" data-species="${s.id}" onclick="pickSpecies(${s.id}, this)">
+      <div class="sp-icon" style="background:${meta.bg};color:${meta.color};"><i class="fa-solid ${meta.icon}"></i></div>
+      <div class="sp-name">${s.name}</div>
+    </div>`;
+  }).join('');
+}
+
+function pickSpecies(id, el){
+  document.getElementById('pet-species').value = id;
+  document.querySelectorAll('.species-card').forEach(c => c.classList.toggle('active', c === el));
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'chipSelect .4s var(--ease-spring)';
+  renderTypePicker(id);
+  document.getElementById('pet-type').value = '';
+  document.getElementById('pet-breed').value = '';
+  document.getElementById('breed-group').style.opacity = '.4';
+  document.getElementById('breed-group').style.pointerEvents = 'none';
+  document.getElementById('breed-picker').innerHTML = '';
+  updatePetLivePreview();
+  updatePetReview();
+}
+
+function renderTypePicker(speciesId){
+  const el = document.getElementById('type-picker');
+  const group = document.getElementById('type-group');
+  const items = PET_LOOKUP.types.filter(t => t.species === parseInt(speciesId, 10));
+  el.innerHTML = items.map(t =>
+    `<div class="picker-pill unlocked" data-type="${t.id}" onclick="pickType(${t.id}, this)">${t.name}</div>`
+  ).join('');
+  group.style.opacity = items.length ? '1' : '.4';
+  group.style.pointerEvents = items.length ? 'auto' : 'none';
+}
+
+function pickType(id, el){
+  document.getElementById('pet-type').value = id;
+  document.querySelectorAll('#type-picker .picker-pill').forEach(p => p.classList.toggle('active', p === el));
+  renderBreedPicker(id);
+  document.getElementById('pet-breed').value = '';
+  updatePetLivePreview();
+  updatePetReview();
+}
+
+function renderBreedPicker(typeId){
+  const el = document.getElementById('breed-picker');
+  const group = document.getElementById('breed-group');
+  const items = PET_LOOKUP.breeds.filter(b => b.pet_type === parseInt(typeId, 10));
+  el.innerHTML = items.map(b =>
+    `<div class="picker-pill unlocked" data-breed="${b.id}" onclick="pickBreed(${b.id}, this)">${b.name}</div>`
+  ).join('');
+  group.style.opacity = items.length ? '1' : '.4';
+  group.style.pointerEvents = items.length ? 'auto' : 'none';
+}
+
+function pickBreed(id, el){
+  document.getElementById('pet-breed').value = id;
+  document.querySelectorAll('#breed-picker .picker-pill').forEach(p => p.classList.toggle('active', p === el));
+  updatePetLivePreview();
+  updatePetReview();
+}
+
+function updatePetLivePreview(){
+  const name = document.getElementById('pet-name')?.value.trim();
+  const liveName = document.getElementById('pet-live-name');
+  if(liveName){
+    if(name){
+      liveName.textContent = name;
+      liveName.classList.remove('empty');
+    } else {
+      liveName.textContent = 'Your new best friend';
+      liveName.classList.add('empty');
+    }
+  }
+  const liveSub = document.getElementById('pet-live-sub');
+  if(!liveSub) return;
+  const speciesId = parseInt(document.getElementById('pet-species')?.value, 10);
+  const breedId = parseInt(document.getElementById('pet-breed')?.value, 10);
+  const parts = [];
+  if(breedId) parts.push(lookupBreedName(breedId));
+  else if(speciesId) parts.push(lookupSpeciesName(speciesId));
+  const gender = document.getElementById('pet-gender')?.value;
+  if(gender) parts.push(gender.charAt(0).toUpperCase() + gender.slice(1));
+  const age = document.getElementById('pet-age')?.value;
+  if(age) parts.push(formatAgeLabel(age));
+  const info = parts.length ? parts.join(' · ') + ' · ' : 'Tap above to add photos · ';
+  liveSub.innerHTML = info + 'Step <span id="pet-step-num">' + petWizardStep + '</span> of ' + PET_WIZARD_STEPS;
+}
+
+function updatePetReview(){
+  const name = document.getElementById('pet-name')?.value.trim() || '—';
+  document.getElementById('review-name').textContent = name;
+  const breedId = parseInt(document.getElementById('pet-breed')?.value, 10);
+  const speciesId = parseInt(document.getElementById('pet-species')?.value, 10);
+  const gender = document.getElementById('pet-gender')?.value || '';
+  const age = document.getElementById('pet-age')?.value;
+  const meta = [];
+  if(breedId) meta.push(lookupBreedName(breedId));
+  if(speciesId) meta.push(lookupSpeciesName(speciesId));
+  if(gender) meta.push(gender.charAt(0).toUpperCase() + gender.slice(1));
+  if(age) meta.push(formatAgeLabel(age));
+  document.getElementById('review-meta').textContent = meta.join(' · ') || '—';
+
+  const preview = document.getElementById('pet-image-preview');
+  const reviewAv = document.getElementById('review-avatar');
+  if(preview?.src && preview.src.startsWith('data:')){
+    reviewAv.innerHTML = '<img src="'+preview.src+'" alt="">';
+  } else {
+    reviewAv.innerHTML = '<i class="fa-solid fa-paw" style="color:var(--orange);"></i>';
+  }
+
+  const coverPreview = document.getElementById('pet-cover-preview');
+  const reviewCover = document.getElementById('review-cover');
+  if(reviewCover){
+    if(coverPreview?.src && coverPreview.src.startsWith('data:')){
+      reviewCover.classList.add('has-img');
+      reviewCover.style.backgroundImage = 'url('+coverPreview.src+')';
+    } else {
+      reviewCover.classList.remove('has-img');
+      reviewCover.style.backgroundImage = '';
+    }
+  }
+
+  const tags = [];
+  if(coverPreview?.src && coverPreview.src.startsWith('data:')) tags.push('cover set');
+  const colour = document.getElementById('pet-primary-colour')?.value;
+  if(colour) tags.push(colour);
+  const activity = document.getElementById('pet-activity')?.value;
+  if(activity) tags.push(activity.replace('_', ' '));
+  if(document.getElementById('pet-is-hairy')?.checked) tags.push('hairy');
+  if(document.getElementById('pet-is-allergic')?.checked) tags.push('allergic');
+  if(document.getElementById('pet-breeding')?.checked) tags.push('breeding');
+  const weight = document.getElementById('pet-weight')?.value;
+  if(weight) tags.push(weight + ' kg');
+  document.getElementById('review-tags').innerHTML = tags.map(t =>
+    `<span class="review-tag">${t}</span>`
+  ).join('');
+}
+
+function validatePetStep(step){
+  if(step === 1){
+    const name = document.getElementById('pet-name').value.trim();
+    if(!name){ showToast('Give your pet a name','default'); return false; }
+    return true;
+  }
+  if(step === 2){
+    if(!document.getElementById('pet-species').value){ showToast('Pick a species','default'); return false; }
+    if(!document.getElementById('pet-type').value){ showToast('Pick a type','default'); return false; }
+    if(!document.getElementById('pet-breed').value){ showToast('Pick a breed','default'); return false; }
+    return true;
+  }
+  return true;
+}
+
+function goToPetStep(step, direction){
+  document.querySelectorAll('.create-step').forEach(s => {
+    s.classList.remove('active', 'back');
+    if(parseInt(s.dataset.step, 10) === step){
+      s.classList.add('active');
+      if(direction === 'back') s.classList.add('back');
+    }
+  });
+  document.querySelectorAll('[data-step-dot]').forEach(dot => {
+    const n = parseInt(dot.dataset.stepDot, 10);
+    dot.classList.toggle('active', n === step);
+    dot.classList.toggle('done', n < step);
+  });
+  petWizardStep = step;
+  document.getElementById('pet-back-btn').classList.toggle('hidden', step === 1);
+  const nextBtn = document.getElementById('pet-next-btn');
+  if(step === PET_WIZARD_STEPS){
+    nextBtn.innerHTML = '<span>Create Pet</span><i class="fa-solid fa-paw btn-arrow"></i>';
+  } else {
+    nextBtn.innerHTML = '<span>Continue</span><i class="fa-solid fa-arrow-right btn-arrow"></i>';
+  }
+  if(step === PET_WIZARD_STEPS) updatePetReview();
+  updatePetLivePreview();
+  document.getElementById('screen-create-pet')?.querySelector('.screen-scroll')?.scrollTo({top:0, behavior:'smooth'});
+}
+
+function petWizardNext(){
+  if(!validatePetStep(petWizardStep)) return;
+  if(petWizardStep >= PET_WIZARD_STEPS){
+    submitCreatePet({preventDefault:()=>{}});
+    return;
+  }
+  goToPetStep(petWizardStep + 1, 'forward');
+}
+
+function petWizardBack(){
+  if(petWizardStep > 1) goToPetStep(petWizardStep - 1, 'back');
+}
+
+function resetPetWizard(){
+  petWizardStep = 1;
+  document.getElementById('create-pet-form')?.reset();
+  document.getElementById('pet-gender').value = 'male';
+  document.getElementById('pet-activity').value = 'moderate';
+  document.getElementById('pet-species').value = '';
+  document.getElementById('pet-type').value = '';
+  document.getElementById('pet-breed').value = '';
+  document.getElementById('pet-primary-colour').value = '';
+  document.getElementById('pet-age').value = '12';
+  document.getElementById('pet-age-range').value = '12';
+  document.getElementById('pet-height').value = '';
+  document.getElementById('pet-weight').value = '';
+  pickGender('male');
+  document.querySelectorAll('.colour-swatch,.activity-chip,.toggle-card,.species-card,.picker-pill').forEach(el => el.classList.remove('active'));
+  document.querySelector('.activity-chip[data-activity="moderate"]')?.classList.add('active');
+  ['toggle-hairy','toggle-allergic','toggle-breeding'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  const preview = document.getElementById('pet-image-preview');
+  if(preview) preview.src = '';
+  const input = document.getElementById('pet-display-image');
+  if(input) input.value = '';
+  const coverPreview = document.getElementById('pet-cover-preview');
+  if(coverPreview) coverPreview.src = '';
+  const coverInput = document.getElementById('pet-cover-image');
+  if(coverInput) coverInput.value = '';
+  updatePhotoUI(false);
+  updateCoverUI(false);
+  document.getElementById('type-group').style.opacity = '.4';
+  document.getElementById('type-group').style.pointerEvents = 'none';
+  document.getElementById('breed-group').style.opacity = '.4';
+  document.getElementById('breed-group').style.pointerEvents = 'none';
+  document.getElementById('type-picker').innerHTML = '';
+  document.getElementById('breed-picker').innerHTML = '';
+  syncAgeSlider(12);
+  document.getElementById('pet-height-label').textContent = '— cm';
+  document.getElementById('pet-weight-label').textContent = '— kg';
+  ['pet-age-range','pet-height-range','pet-weight-range'].forEach(id => {
+    const s = document.getElementById(id);
+    if(s) updateRangeFill(s);
+  });
+  goToPetStep(1);
+  renderSpeciesPicker();
+}
+
+function openCreatePet(){
+  showScreen('create-pet');
+  resetPetWizard();
+}
+
+function initCreatePetForm(){
+  const dobInput = document.getElementById('pet-dob');
+  const imageInput = document.getElementById('pet-display-image');
+  const nameInput = document.getElementById('pet-name');
+  const photoCard = document.getElementById('photo-upload-card');
+
+  nameInput?.addEventListener('input', updatePetLivePreview);
+
+  photoCard?.addEventListener('click', e => {
+    if(e.target.closest('.pet-media-tag,.pet-media-remove')) return;
+    triggerPetPhoto(e);
+  });
+  photoCard?.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); triggerPetPhoto(e); }
+  });
+
+  ['dragenter','dragover'].forEach(evt => {
+    photoCard?.addEventListener(evt, e => {
+      e.preventDefault();
+      photoCard.classList.add('drag-over');
+    });
+  });
+  photoCard?.addEventListener('dragleave', e => {
+    if(!photoCard.contains(e.relatedTarget)) photoCard.classList.remove('drag-over');
+  });
+  photoCard?.addEventListener('drop', e => {
+    e.preventDefault();
+    photoCard.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if(file){
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      if(imageInput) imageInput.files = dt.files;
+      handlePetPhotoFile(file);
+    }
+  });
+
+  const coverZone = document.getElementById('pet-media-cover-zone');
+  const coverInput = document.getElementById('pet-cover-image');
+
+  coverZone?.addEventListener('click', e => {
+    if(e.target.closest('.pet-media-tag,.pet-media-remove')) return;
+    triggerCoverPhoto(e);
+  });
+  coverZone?.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); triggerCoverPhoto(e); }
+  });
+  ['dragenter','dragover'].forEach(evt => {
+    coverZone?.addEventListener(evt, e => {
+      e.preventDefault();
+      coverZone.classList.add('drag-over');
+    });
+  });
+  coverZone?.addEventListener('dragleave', e => {
+    if(!coverZone.contains(e.relatedTarget)) coverZone.classList.remove('drag-over');
+  });
+  coverZone?.addEventListener('drop', e => {
+    e.preventDefault();
+    coverZone.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if(file){
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      if(coverInput) coverInput.files = dt.files;
+      handleCoverPhotoFile(file);
+    }
+  });
+  coverInput?.addEventListener('change', () => {
+    const file = coverInput.files?.[0];
+    if(!file){
+      const preview = document.getElementById('pet-cover-preview');
+      if(preview) preview.src = '';
+      updateCoverUI(false);
+      return;
+    }
+    handleCoverPhotoFile(file);
+  });
+
+  dobInput?.addEventListener('change', () => {
+    if(!dobInput.value) return;
+    const dob = new Date(dobInput.value);
+    const now = new Date();
+    let months = (now.getFullYear() - dob.getFullYear()) * 12 + (now.getMonth() - dob.getMonth());
+    if(now.getDate() < dob.getDate()) months--;
+    if(months >= 1){
+      document.getElementById('pet-age-range').value = Math.min(months, 180);
+      syncAgeSlider(Math.min(months, 180));
+    }
+  });
+
+  imageInput?.addEventListener('change', () => {
+    const file = imageInput.files?.[0];
+    if(!file){
+      const preview = document.getElementById('pet-image-preview');
+      if(preview) preview.src = '';
+      updatePhotoUI(false);
+      return;
+    }
+    handlePetPhotoFile(file);
+  });
+
+  ['pet-age-range','pet-height-range','pet-weight-range'].forEach(id => {
+    const s = document.getElementById(id);
+    if(s) updateRangeFill(s);
+  });
+
+  renderSpeciesPicker();
+}
+
+function buildPetPayload(){
+  const otherColoursRaw = document.getElementById('pet-other-colours').value.trim();
+  const otherColours = otherColoursRaw ? otherColoursRaw.split(',').map(c => c.trim()).filter(Boolean) : [];
+  const payload = {
+    name: document.getElementById('pet-name').value.trim(),
+    age: parseInt(document.getElementById('pet-age').value, 10),
+    gender: document.getElementById('pet-gender').value,
+    species: parseInt(document.getElementById('pet-species').value, 10),
+    type: parseInt(document.getElementById('pet-type').value, 10),
+    breed: parseInt(document.getElementById('pet-breed').value, 10),
+    is_hairy: document.getElementById('pet-is-hairy').checked,
+    is_allergic: document.getElementById('pet-is-allergic').checked,
+    is_ready_for_breeding: document.getElementById('pet-breeding').checked,
+    activity_level: document.getElementById('pet-activity').value
+  };
+
+  const dob = document.getElementById('pet-dob').value;
+  if(dob) payload.date_of_birth = dob;
+
+  const height = document.getElementById('pet-height').value;
+  if(height) payload.height_in_cm = parseFloat(height);
+
+  const weight = document.getElementById('pet-weight').value;
+  if(weight) payload.weight_in_kg = parseFloat(weight);
+
+  const colour = document.getElementById('pet-primary-colour').value;
+  if(colour) payload.primary_colour = colour;
+
+  const colourDesc = document.getElementById('pet-colour-desc').value.trim();
+  if(colourDesc) payload.colour_description = colourDesc;
+
+  if(otherColours.length) payload.other_colours = otherColours;
+
+  const about = document.getElementById('pet-about').value.trim();
+  if(about) payload.about_the_pet = about;
+
+  const imagePreview = document.getElementById('pet-image-preview');
+  if(imagePreview?.src && imagePreview.src.startsWith('data:')) payload.display_image = imagePreview.src;
+
+  const coverPreview = document.getElementById('pet-cover-preview');
+  if(coverPreview?.src && coverPreview.src.startsWith('data:')) payload.cover_image = coverPreview.src;
+
+  return payload;
+}
+
+function submitCreatePet(ev){
+  ev.preventDefault();
+  if(!validatePetStep(1) || !validatePetStep(2)) return;
+  const btn = document.getElementById('pet-next-btn');
+  btn.classList.add('loading');
+
+  setTimeout(() => {
+    const payload = buildPetPayload();
+    payload.id = nextPetId++;
+    payload.owner = 0;
+
+    saveCreatedPet(payload);
+    MY_PETS.push(mapStoredPetToCarousel(payload));
+    renderPetCarousel();
+    renderPetFilterRows();
+
+    btn.classList.remove('loading');
+    showToast(payload.name + ' added successfully!', 'success');
+    showScreen('dashboard');
+    resetPetWizard();
+  }, 800);
+}
 
 function showScreen(name, skipTab){
   if(name === currentScreen) return;
@@ -1387,6 +2750,8 @@ function playScreenEntrance(name, screen){
       });
     }
     if(name === 'profile') animateProfileEntrance();
+    screen.querySelectorAll('.pet-filter').forEach(syncPetFilterScroll);
+    if(name === 'create-pet'){ resetPetWizard(); document.querySelector('#screen-create-pet .create-pet-hero')?.classList.add('visible'); }
     if(name === 'grooming'){ animateGroomingEntrance(); document.getElementById('grooming-list')?.classList.add('visible'); }
     if(name === 'mating') { renderMatch(); initDragSwipe(); }
     if(name === 'food') animateProductGrid();
@@ -1437,7 +2802,7 @@ function initAutoReveal(){
     const scroll = screen.querySelector('.screen-scroll');
     if(!scroll) return;
     let i = 0;
-    scroll.querySelectorAll(':scope > .page-header,:scope > .section-label,:scope > .h-pad,:scope > .chip-row,:scope > .filter-grid,:scope > .vet-locate,:scope > .vet-dist-slider,:scope > .stat-row,:scope > .segmented,:scope > .profile-hero,:scope > .menu-list,:scope > .product-grid,:scope > .swipe-card,:scope > .swipe-actions,:scope > .swipe-hint,:scope > .hero-banner,:scope > .dash-header,:scope > .quick-needs,:scope > .services-panel,:scope > .pet-carousel').forEach(el=>{
+    scroll.querySelectorAll(':scope > .page-header,:scope > .section-label,:scope > .h-pad,:scope > .chip-row,:scope > .filter-grid,:scope > .vet-locate,:scope > .vet-dist-slider,:scope > .stat-row,:scope > .segmented,:scope > .profile-hero,:scope > .menu-list,:scope > .product-grid,:scope > .swipe-card,:scope > .swipe-actions,:scope > .swipe-hint,:scope > .hero-banner,:scope > .dash-header,:scope > .quick-needs,:scope > .services-panel,:scope > .pet-section').forEach(el=>{
       if(!el.classList.contains('reveal')){
         el.classList.add('reveal','reveal-d'+Math.min(++i,10));
       }
@@ -1496,7 +2861,7 @@ function showToast(msg, type='default'){
 }
 
 function syncBottomNav(screen){
-  const navMap = {dashboard:0, explore:1, user:2, profile:2, vet:1, grooming:1, food:1, mating:1, events:1};
+  const navMap = {dashboard:0, explore:1, user:2, profile:2, 'create-pet':0, vet:1, grooming:1, food:1, mating:1, events:1};
   const idx = navMap[screen];
   document.querySelectorAll('.bottom-nav[data-nav="main"]').forEach(nav=>{
     nav.querySelectorAll('.nav-item').forEach((item,i)=>{
@@ -1638,8 +3003,56 @@ function getActivePet(){
   return MY_PETS.find(p=>p.id === activePetFilter) || MY_PETS[0];
 }
 
+function syncPetFilterScroll(row){
+  const wrap = row.closest('.pet-filter-wrap');
+  if(!wrap) return;
+  const track = wrap.querySelector('.pet-filter-track');
+  const thumb = track?.querySelector('.pet-filter-track-thumb');
+  const scrollable = row.scrollWidth > row.clientWidth + 2;
+  wrap.classList.toggle('is-scrollable', scrollable);
+  const atStart = row.scrollLeft <= 2;
+  const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+  wrap.classList.toggle('can-scroll-left', scrollable && !atStart);
+  wrap.classList.toggle('can-scroll-right', scrollable && !atEnd);
+  if(!thumb || !track) return;
+  if(!scrollable){
+    thumb.style.width = '';
+    thumb.style.transform = '';
+    return;
+  }
+  const trackW = track.clientWidth;
+  const ratio = row.clientWidth / row.scrollWidth;
+  const thumbW = Math.max(36, ratio * trackW);
+  const maxScroll = row.scrollWidth - row.clientWidth;
+  const maxThumbTravel = trackW - thumbW;
+  const thumbX = maxScroll > 0 ? (row.scrollLeft / maxScroll) * maxThumbTravel : 0;
+  thumb.style.width = thumbW + 'px';
+  thumb.style.transform = 'translateX(' + thumbX + 'px)';
+}
+
+function ensurePetFilterChrome(row){
+  let wrap = row.closest('.pet-filter-wrap');
+  if(!wrap){
+    wrap = document.createElement('div');
+    wrap.className = 'pet-filter-wrap';
+    row.parentNode.insertBefore(wrap, row);
+    wrap.appendChild(row);
+    const track = document.createElement('div');
+    track.className = 'pet-filter-track';
+    track.setAttribute('aria-hidden', 'true');
+    track.innerHTML = '<div class="pet-filter-track-thumb"></div>';
+    wrap.appendChild(track);
+    if(!row._petFilterScrollBound){
+      row._petFilterScrollBound = true;
+      row.addEventListener('scroll', () => syncPetFilterScroll(row), {passive:true});
+    }
+  }
+  requestAnimationFrame(() => syncPetFilterScroll(row));
+}
+
 function renderPetFilterRows(){
   document.querySelectorAll('.pet-filter').forEach(row=>{
+    ensurePetFilterChrome(row);
     row.innerHTML = `
       <div class="chip ${activePetFilter==='all'?'active':''}" data-pet-id="all"><i class="fa-solid fa-paw" style="font-size:11px;"></i>All Pets</div>
       ${MY_PETS.map(p=>`
@@ -1697,6 +3110,12 @@ function updateMatingLabel(){
 
 function initPetFilters(){
   renderPetFilterRows();
+  if(!window._petFilterResizeBound){
+    window._petFilterResizeBound = true;
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.pet-filter').forEach(syncPetFilterScroll);
+    });
+  }
   document.querySelectorAll('.pet-filter').forEach(row=>{
     row.addEventListener('click', e=>{
       const chip = e.target.closest('.chip');
@@ -1745,20 +3164,31 @@ function renderServiceGrid(containerId){
     requestAnimationFrame(()=>el.querySelectorAll('.reveal').forEach(r=>r.classList.add('visible')));
 }
 
-function renderPetCarousel(){
+function syncPetCarouselOverflow(){
   const el = document.getElementById('pet-carousel');
   if(!el) return;
+  el.classList.toggle('has-overflow', el.scrollWidth > el.clientWidth + 2);
+}
+
+function renderPetCarousel(){
+  const el = document.getElementById('pet-carousel');
+  const hint = document.getElementById('pet-scroll-hint');
+  if(!el) return;
+  if(!window._petCarouselResizeBound){
+    window._petCarouselResizeBound = true;
+    window.addEventListener('resize', syncPetCarouselOverflow);
+  }
+  const many = MY_PETS.length > 2;
+  if(hint) hint.classList.toggle('hidden', !many);
   el.innerHTML = MY_PETS.map(p=>`
     <div class="pet-card-dash" onclick="showScreen('profile'); document.querySelectorAll('.mockup-tab').forEach(t=>t.classList.remove('active')); document.getElementById('tab-profile').classList.add('active');">
       <div class="pet-av avatar-slot" data-pet="${p.pet}"></div>
       <div class="name">${p.name}</div>
       <div class="breed">${p.breed}</div>
       <span class="status" style="background:${p.statusBg};color:${p.statusColor};">${p.status}</span>
-    </div>`).join('') + `
-    <div class="pet-card-dash add" onclick="showToast('Add pet flow coming soon','info')">
-      <div class="plus">+</div><span>Add New</span>
-    </div>`;
+    </div>`).join('');
   fillAvatarSlots();
+  requestAnimationFrame(syncPetCarouselOverflow);
 }
 
 function openService(screen){
@@ -2528,6 +3958,10 @@ initBottomNav();
 initQuickActions();
 initFilterChips();
 initPetFilters();
+initCreatePetForm();
+loadSavedPets();
+renderPetCarousel();
+renderPetFilterRows();
 initAppLocation();
 initVetDistanceFilter();
 initSearch();
